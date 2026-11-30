@@ -2,7 +2,7 @@ project:
   title: "One-bit PLC"
   author: "Daniel Bovensiepen"
   discord: ""
-  description: "A 16-instruction one-bit PLC with input snapshots, atomic output commit, and retentive markers."
+  description: "A one-bit PLC with 16 program slots, four inputs, four outputs that update together, and four marker bits."
   language: "Verilog"
   clock_hz: 1000000
   tiles: "1x1"

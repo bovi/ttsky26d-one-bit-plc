@@ -18,6 +18,9 @@ jobs:
         with:
           pdk: sky130A
 
+      - name: Check post-route timing and electrical limits
+        run: python3 scripts/check_signoff.py tt_submission
+
   precheck:
     needs: gds
     runs-on: ubuntu-24.04

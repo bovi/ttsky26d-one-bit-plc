@@ -1,26 +1,29 @@
-![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg) ![](../../workflows/test/badge.svg) ![](../../workflows/fpga/badge.svg)
-
 # One-bit PLC
 
-A small, programmable Boolean controller for one Tiny Tapeout SKY130 tile.
-It takes an input snapshot, executes a short instruction sequence using a
+A programmable logic controller by Daniel Bovensiepen for one Tiny Tapeout
+SKY26d tile. It takes an input snapshot, executes a short instruction sequence using a
 one-bit accumulator, then updates all four physical outputs together.
 
 ## What is implemented
 
-- Four process inputs, four outputs, and four marker bits.
-- Sixteen writable 8-bit instructions, loaded through a parallel data bus.
-- `LD`, `AND`, `OR`, `XOR`, `NOT`, `ST`, `STN`, `NOP`, and `END`.
+- Four process inputs and four outputs.
+- Sixteen writable program slots, each holding one 8-bit instruction.
+- Nine opcodes (`LD`, `AND`, `OR`, `XOR`, `NOT`, `ST`, `STN`, `NOP`, and `END`).
 - Separate capture, execute, and commit phases.
 - A written-address mask that prevents execution until all sixteen slots have
   been loaded after reset or entry to programming mode.
-- Markers retained across RUN stops and deselection, but cleared by reset or a
-  new programming session. Retention requires power; it is not nonvolatile.
+- Four marker bits preserve state across RUN pauses while the tile is powered.
 - Visible accumulator, scan-complete pulse, configuration-ready flag, and
   sticky fault flag.
 
 The top module is `tt_um_bovi_one_bit_plc`. The target is one SKY130 tile
 (`1x1`) at **1 MHz**.
+
+The SKY26d build checks post-route timing, transition time, capacitance, and
+fanout across nine SKY130A corners, then runs the shuttle precheck and the
+PLC regression on the routed netlist. Each successful run supplies the full
+tile GDSII, OASIS, and netlist in its `tt_submission` artifact.
+[SKY26d builds](https://github.com/bovi/ttsky26d-one-bit-plc/actions/workflows/gds.yaml?query=branch%3Amain)
 
 ## Quick start
 
@@ -37,7 +40,7 @@ datasheet describes the pins and strobe timing. [Programming interface](docs/inf
 Run the simulation from the repository root with `make -C test`. See the
 test instructions for prerequisites and gate-level simulation. [Test guide](test/README.md)
 
-The self-hold example implements:
+The self-hold example implements the following rule.
 
 ```text
 Q0_next = (I0 OR Q0_previous) AND NOT I1
@@ -52,7 +55,7 @@ demonstrates state that survives a RUN stop.
 | Path | Purpose |
 | --- | --- |
 | `src/project.v` | Tiny Tapeout wrapper and complete synchronous controller |
-| `src/config.json` | Official SKY template configuration, with a 1 MHz clock target |
+| `src/config.json` | SKY130 placement, clock-tree, and routing settings for the 1 MHz target |
 | `info.yaml` | Tiny Tapeout metadata and pin descriptions |
 | `docs/info.md` | Architecture, instruction encoding, programming, timing, and limitations |
 | `tools/assemble.py` | Checked assembly-to-bytecode conversion |

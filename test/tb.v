@@ -106,11 +106,11 @@ module tb;
             ui_in[3:0] = address;
             ui_in[4] = 1'b0;
             uio_in = value;
-            tick(5); // Bus setup before strobe; greater than required 4 cycles.
+            tick(4); // Minimum documented setup, high and hold intervals.
             @(negedge clk); ui_in[4] = 1'b1;
-            tick(5);
+            tick(4);
             @(negedge clk); ui_in[4] = 1'b0;
-            tick(5);
+            tick(4);
             require(uo_out[3:0] === 4'b0, "outputs remain clear while programming");
         end
     endtask
@@ -183,7 +183,22 @@ module tb;
         end
     endtask
 
-    // These two invariants are monitored throughout every test.
+    // Measure the interval from a commit the caller has just observed.
+    task expect_scan_period;
+        input integer clocks;
+        input [3:0] values;
+        integer k;
+        begin
+            require(uo_out[5], "start measuring at a commit");
+            for (k = 1; k <= clocks; k = k + 1) begin
+                tick(1);
+                require(uo_out[5] === (k == clocks), "successive commits are N + 2 clocks apart");
+            end
+            require(uo_out[3:0] === values, "outputs match on the timed commit");
+        end
+    endtask
+
+    // Monitor the public pins throughout every test.
     always @(posedge clk) begin
         #20;
         if (rst_n) begin
@@ -219,6 +234,25 @@ module tb;
         require(uo_out === 8'b0, "incomplete program cannot produce outputs or scan pulses");
         stop_run;
 
+        section("MODE and WRITE rising together, followed by a legal overwrite");
+        // A high strobe on entry must stay ignored until it falls and rises again.
+        @(negedge clk); ui_in = 8'h30; uio_in = 8'h1c;
+        tick(8);
+        @(negedge clk); ui_in[4] = 1'b0;
+        tick(4);
+        blank_image;
+        image[1] = 8'h66; // ST Q2
+        image[2] = 8'h80; // END
+        for (j = 1; j < 16; j = j + 1) write_word(j[3:0], image[j]);
+        require(!uo_out[6], "coincident first strobe did not mark slot zero written");
+        write_word(4'd0, 8'h1c); // LD 0, replaced below.
+        require(uo_out[6], "a fresh rising edge completes the image");
+        write_word(4'd0, 8'h1d); // LD 1
+        end_program;
+        start_run(4'h0);
+        expect_commit(4'h4);
+        stop_run;
+
         section("Out-of-order complete programming and all Boolean truth tables");
         blank_image;
         image[0]=8'h10; image[1]=8'h21; image[2]=8'h64; // Q0 = I0 AND I1.
@@ -240,6 +274,19 @@ module tb;
             start_run(pattern);
             expect_commit(expected);
             require(uo_out[7] === 1'b0, "valid Boolean program is fault-free");
+            stop_run;
+        end
+
+        section("Shipped Boolean example truth table");
+        $readmemh("../examples/boolean_demo.hex", image);
+        load_image;
+        for (j = 0; j < 4; j = j + 1) begin
+            pattern = j[3:0];
+            expected = {~pattern[0], pattern[0]^pattern[1],
+                        pattern[0]|pattern[1], pattern[0]&pattern[1]};
+            start_run(pattern);
+            expect_commit(expected);
+            require(!uo_out[7], "Boolean example is fault-free");
             stop_run;
         end
 
@@ -271,14 +318,12 @@ module tb;
         expect_commit(4'hf);
         stop_run;
 
-        section("A start/stop self-holding rung, with stop priority");
-        blank_image;
-        image[0]=8'h11; image[1]=8'h50; image[2]=8'h68; // M0 = !STOP.
-        image[3]=8'h10; image[4]=8'h34; image[5]=8'h28; // (START OR Q0) AND M0.
-        image[6]=8'h64; image[7]=8'h80;
+        section("Shipped self-hold example, with stop priority and ten-clock scans");
+        $readmemh("../examples/self_hold.hex", image);
         load_image;
         start_run(4'b0001);
         expect_commit(4'h1);
+        expect_scan_period(10, 4'h1);
         set_inputs(4'b0000);
         tick(6); expect_commit(4'h1); expect_commit(4'h1);
         set_inputs(4'b0010);
@@ -287,6 +332,32 @@ module tb;
         tick(30); expect_commit(4'h0);
         set_inputs(4'b0000);
         tick(30); expect_commit(4'h0);
+        stop_run;
+
+        section("Shipped marker example retains a store across an interrupted scan");
+        $readmemh("../examples/marker_retention.hex", image);
+        load_image;
+        start_run(4'h1);
+        // Two synchronizer clocks, CAPTURE, then slots 0..7. Both ST M0 and
+        // ST Q0 have executed, but END and COMMIT are still ahead.
+        tick(11);
+        require(uo_out[5:0] === 6'b010000, "pending Q0 is hidden before commit");
+        @(negedge clk); ena = 1'b0; ui_in = 8'b0;
+        tick(6);
+        require(uo_out === 8'h40, "deselection aborts the scan and preserves READY");
+        @(negedge clk); ena = 1'b1;
+        start_run(4'h0);
+        expect_commit(4'h1); // The completed M0 store survived the abort.
+        stop_run;
+        start_run(4'h0);
+        expect_commit(4'h1); // M0 also survives an ordinary RUN stop.
+        set_inputs(4'h3);    // Clear dominates simultaneous set.
+        tick(15);
+        expect_commit(4'h0);
+        stop_run;
+        start_run(4'h0);
+        expect_commit(4'h0);
+        require(!uo_out[7], "marker example is fault-free");
         stop_run;
 
         section("Markers survive scans, RUN stops and deselection");
@@ -323,13 +394,13 @@ module tb;
         image[0]=8'h1d; image[15]=8'h67;
         load_image;
         start_run(4'b0);
-        expect_commit(4'h8); expect_commit(4'h8);
+        expect_commit(4'h8); expect_scan_period(18, 4'h8);
         stop_run;
 
         section("Reserved opcodes and invalid addresses set a sticky fault");
         blank_image;
-        image[0]=8'h90; image[1]=8'h80;
-        load_image; start_run(4'b0); expect_commit(4'h0);
+        image[0]=8'h1d; image[1]=8'h90; image[2]=8'h66; image[3]=8'h8f;
+        load_image; start_run(4'b0); expect_commit(4'h4); // Fault preserves ACC and execution continues.
         require(uo_out[7] === 1'b1, "reserved opcode sets FAULT");
         stop_run;
         require(uo_out[7] === 1'b1, "FAULT persists through RUN stop");

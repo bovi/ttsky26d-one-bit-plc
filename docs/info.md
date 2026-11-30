@@ -5,10 +5,9 @@ four outputs, four marker bits, one accumulator bit, and sixteen 8-bit
 instructions. A scan captures the inputs, executes instructions from address
 zero, and commits all four outputs simultaneously. There are no jumps.
 
-The intended initial clock is **1 MHz**. This is a timing target, not a
-measured silicon result. The RTL is entirely synchronous to `clk`; `rst_n` is
-an active-low, synchronous reset. Program storage is volatile and must be
-loaded after every reset.
+The design clock target is **1 MHz**. All state changes on the rising edge
+of `clk`, including reset when `rst_n` is low. The program is volatile.
+After applying power, assert reset and load all sixteen slots.
 
 ### Scan semantics
 
@@ -53,15 +52,17 @@ mask prevents its uninitialized or old contents from being executed.
 current configuration session. It does not mean the bytecode has been
 validated.
 
-An interrupted scan discards its pending output changes. Marker writes from
-instructions already executed remain in effect. Because stopping clears the
+Stopping RUN discards the current scan’s pending output changes. Marker
+writes from instructions already executed remain in effect. Because stopping clears the
 committed outputs, a `Q`-based self-hold is lost on stop; use a marker when
 state must survive a RUN pause.
 
-Programming and execution require `ena` high. Synchronizers continue to
-sample while deselected. Activating the project while `PROG_MODE` is already
-high starts a new configuration session, clearing the written mask, markers,
-and fault. Writes while `ena` is low are ignored.
+Programming and execution require `ena` high. The table describes the
+powered tile with a running clock. Under those conditions, driving `ena` low
+halts execution and the input synchronizers continue to sample. Reselecting
+with `PROG_MODE` high starts a fresh programming session. To pause on hardware
+while preserving the program and markers, keep the tile selected and lower RUN.
+Reset and reload the program after tile power is lost.
 
 ### Instruction encoding
 
@@ -122,8 +123,10 @@ timing protocol, measured against the continuously running design clock.
    and wait at least four clocks.
 2. Assert PROG_MODE with PROG_WRITE still low. Wait at least four clocks
    before attempting a write. Entry clears the current session.
-3. Set an address and instruction byte while PROG_WRITE is low. Hold them
-   stable for at least four clocks before raising PROG_WRITE.
+3. Set the four-bit address and its instruction byte while PROG_WRITE is low.
+   In the example `.hex` files, line 1 is address 0 and line 16 is address 15.
+   Hold the address and data stable for at least four clocks before raising
+   PROG_WRITE.
 4. Hold PROG_WRITE high for at least four clocks. Keep address and data
    stable. Exactly one instruction is written on the detected rising edge.
 5. Lower PROG_WRITE. Keep the same address and data stable for at least four
@@ -164,14 +167,15 @@ these signals change too quickly for a bare LED to show individual steps.
 
 ## How to test
 
-The `test/` directory contains port-level automated simulation. The examples
-also provide direct board-level checks after loading the complete padded
-bytecode.
+Run `make -C test` from the repository root with Python 3 and Icarus
+Verilog installed for port-level simulation. On the board, load one of the
+following 16-byte examples and start the clocked scan with RUN high.
 
 ### Boolean comparison
 
 Load `examples/boolean_demo.hex`, start the program, and change I0 and I1.
-After input synchronization and a scan, check the following outputs:
+Wait for the input synchronizers and one complete scan before reading Q.
+This example executes 12 instructions, so SCAN pulses every 14 clocks.
 
 | I1 | I0 | Q0 AND | Q1 OR | Q2 XOR | Q3 NOT I0 |
 | --- | --- | --- | --- | --- | --- |
@@ -180,7 +184,7 @@ After input synchronization and a scan, check the following outputs:
 | 1 | 0 | 0 | 1 | 1 | 1 |
 | 1 | 1 | 1 | 1 | 0 | 0 |
 
-The four outputs change only together at commit. A change to an input during
+While RUN stays high, new output values appear together at commit. A change to an input during
 execution does not alter the current scan's captured input image.
 
 ### Self-hold

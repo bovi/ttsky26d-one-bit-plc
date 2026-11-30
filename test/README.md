@@ -5,16 +5,27 @@ No Python packages are required. A failing assertion makes `make` fail.
 `make trace` additionally records `output/plc.vcd`. Open it with
 `gtkwave output/plc.vcd tb.gtkw` to inspect the public pins.
 
-The self-checking testbench accesses only the public Tiny Tapeout pins. It tests:
+The runner assembles each of the three example programs and compares all sixteen
+bytes with the checked-in hex file. The testbench then loads those hex files
+through the public programming pins and checks their behavior. The rest of the
+regression uses short programs that exercise individual instructions and scan
+timing.
 
-- Reset, incomplete loading, duplicate addresses and reverse-order programming.
+The checks cover
+
+- Reset, incomplete loading, overwrites, duplicate addresses and reverse-order programming.
+- Four-clock write setup, high and hold times, and an ignored first strobe when
+  programming mode and WRITE rise together.
 - All 16 input patterns for AND/OR/XOR/NOT, plus constants and inverted stores.
 - Reads of earlier stores in the working output image.
 - Input snapshots across a scan and simultaneous output commits.
 - A start/stop self-holding rung with stop priority.
-- Marker retention across scans, a RUN stop and `ena` deselection.
-- Early `END`, and execution of slot 15 before automatic commit.
-- Reserved opcodes, invalid source/destination addresses and sticky faults.
+- Marker retention across scans, a RUN stop and `ena` deselection, including
+  a deselection after a marker store and before output commit.
+- Early `END`, execution of slot 15 before automatic commit, and the exact
+  intervals between commits for the eight-instruction self-hold example
+  (ten clocks) and a full sixteen-instruction scan (eighteen clocks).
+- Reserved opcodes, invalid source/destination addresses and continued execution after a sticky fault.
 - Reprogramming invalidation and marker clearing.
 - Gating program writes with `ena`, including reselecting with programming mode high.
 - Continuous invariants: programming pins are inputs, SCAN is one clock wide,

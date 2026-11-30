@@ -12,6 +12,21 @@ import xml.etree.ElementTree as ET
 
 HERE = Path(__file__).resolve().parent
 
+
+def check_examples() -> None:
+    examples = HERE.parent / "examples"
+    assembler = HERE.parent / "tools/assemble.py"
+    for name in ("boolean_demo", "self_hold", "marker_retention"):
+        source = examples / f"{name}.plc"
+        result = subprocess.run([sys.executable, str(assembler), str(source)],
+                                capture_output=True, text=True, timeout=10)
+        if result.returncode:
+            raise RuntimeError(f"Failed to assemble {source.name}: {result.stderr.strip()}")
+        shipped = (examples / f"{name}.hex").read_text(encoding="ascii").lower().split()
+        if len(shipped) != 16 or shipped != result.stdout.split():
+            raise RuntimeError(f"{name}.hex must contain the 16 bytes assembled from {source.name}")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--gates", choices=("yes", "no"), default="no")
@@ -35,6 +50,10 @@ def main() -> int:
     transcript: list[str] = []
     problem: str | None = None
     try:
+        check_examples()
+        examples_message = "Assembled all three examples and verified their checked-in bytecode."
+        print(examples_message)
+        transcript.append(examples_message)
         commands = [compiler + compile_args, simulator + [str(build / "tb.vvp")] + (["+TRACE"] if args.trace else [])]
         for command in commands:
             transcript.append("$ " + shlex.join(command))
