@@ -10,6 +10,8 @@ import sys
 import time
 import xml.etree.ElementTree as ET
 
+from isa_vectors import generate_vectors
+
 HERE = Path(__file__).resolve().parent
 
 
@@ -27,6 +29,16 @@ def check_examples() -> None:
             raise RuntimeError(f"{name}.hex must contain the 16 bytes assembled from {source.name}")
 
 
+def run_command(command: list[str], transcript: list[str]) -> str:
+    transcript.append("$ " + shlex.join(command))
+    result = subprocess.run(command, cwd=HERE, text=True, stdout=subprocess.PIPE,
+                            stderr=subprocess.STDOUT, timeout=180)
+    transcript.append(result.stdout)
+    print(result.stdout, end="")
+    result.check_returncode()
+    return result.stdout
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--gates", choices=("yes", "no"), default="no")
@@ -37,7 +49,7 @@ def main() -> int:
     build.mkdir(parents=True, exist_ok=True)
     compiler = shlex.split(os.environ.get("IVERILOG", "iverilog"))
     simulator = shlex.split(os.environ.get("VVP", "vvp"))
-    compile_args = ["-g2012", "-Wall", "-s", "tb", "-o", str(build / "tb.vvp")]
+    compile_args = ["-g2012", "-Wall"]
     if args.gates == "yes":
         pdk = Path(os.environ.get("PDK_ROOT", "/missing/PDK_ROOT"))
         library = pdk / "sky130A/libs.ref/sky130_fd_sc_hd/verilog"
@@ -45,39 +57,54 @@ def main() -> int:
         sources = [library / "primitives.v", library / "sky130_fd_sc_hd.v", HERE / "gate_level_netlist.v"]
     else:
         sources = [HERE.parent / "src/project.v"]
-    compile_args += [str(p) for p in sources] + [str(HERE / "tb.v")]
+    compile_args += [str(p) for p in sources]
+
+    tests = (
+        ("tb", "all_architecture_checks", "PASS:"),
+        ("isa_tb", "all_instruction_bytes", "PASS: 4096 cases covering all 256 instruction bytes"),
+    )
+    suite = ET.Element("testsuite", name="one_bit_plc", tests=str(len(tests)), errors="0")
+    logs = []
+    failures = 0
     start = time.monotonic()
-    transcript: list[str] = []
-    problem: str | None = None
-    try:
-        check_examples()
-        examples_message = "Assembled all three examples and verified their checked-in bytecode."
-        print(examples_message)
-        transcript.append(examples_message)
-        commands = [compiler + compile_args, simulator + [str(build / "tb.vvp")] + (["+TRACE"] if args.trace else [])]
-        for command in commands:
-            transcript.append("$ " + shlex.join(command))
-            result = subprocess.run(command, cwd=HERE, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=180)
-            transcript.append(result.stdout)
-            print(result.stdout, end="")
-            if result.returncode:
-                raise RuntimeError(f"Command exited with status {result.returncode}: {command[0]}")
-        if "PASS:" not in transcript[-1]:
-            raise RuntimeError("Simulation exited without the regression PASS marker")
-    except (OSError, RuntimeError, subprocess.TimeoutExpired) as exc:
-        problem = str(exc)
-        transcript.append(problem)
-        print(problem, file=sys.stderr)
-    elapsed = time.monotonic() - start
-    log = "\n".join(transcript)
-    (HERE / "output" / "simulation.log").write_text(log, encoding="utf-8")
-    suite = ET.Element("testsuite", name="one_bit_plc", tests="1", failures=str(int(problem is not None)), errors="0", time=f"{elapsed:.3f}")
-    case = ET.SubElement(suite, "testcase", classname="plc.public_pin_regression", name="all_architecture_checks", time=f"{elapsed:.3f}")
-    if problem:
-        ET.SubElement(case, "failure", message=problem).text = log
-    ET.SubElement(case, "system-out").text = log
+    for top, name, pass_prefix in tests:
+        case = ET.SubElement(suite, "testcase", classname="plc.public_pin_regression", name=name)
+        case_start = time.monotonic()
+        transcript = []
+        try:
+            sim_args = []
+            if top == "tb":
+                check_examples()
+                message = "Assembled all three examples and verified their checked-in bytecode."
+                print(message)
+                transcript.append(message)
+                if args.trace:
+                    sim_args.append("+TRACE")
+            else:
+                vectors = build / "isa_vectors.txt"
+                generate_vectors(vectors)
+                sim_args.append(f"+VECTORS={vectors}")
+            executable = str(build / f"{top}.vvp")
+            run_command(compiler + compile_args + ["-s", top, "-o", executable, str(HERE / f"{top}.v")], transcript)
+            output = run_command(simulator + [executable] + sim_args, transcript)
+            if not any(line.startswith(pass_prefix) for line in output.splitlines()):
+                raise RuntimeError(f"{top} exited without its PASS marker")
+        except (OSError, ValueError, AssertionError, RuntimeError, subprocess.SubprocessError) as exc:
+            failures += 1
+            transcript.append(str(exc))
+            print(exc, file=sys.stderr)
+            ET.SubElement(case, "failure", message=str(exc)).text = "\n".join(transcript)
+        case.set("time", f"{time.monotonic() - case_start:.3f}")
+        log = "\n".join(transcript)
+        ET.SubElement(case, "system-out").text = log
+        logs.append(log)
+
+    (HERE / "output" / "simulation.log").write_text("\n".join(logs), encoding="utf-8")
+    suite.set("failures", str(failures))
+    suite.set("time", f"{time.monotonic() - start:.3f}")
     ET.ElementTree(suite).write(HERE / "results.xml", encoding="utf-8", xml_declaration=True)
-    return int(problem is not None)
+    return int(failures > 0)
+
 
 if __name__ == "__main__":
     raise SystemExit(main())

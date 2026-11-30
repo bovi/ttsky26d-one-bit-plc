@@ -7,13 +7,20 @@ and Icarus Verilog (`iverilog` and `vvp`).
 make -C test
 ```
 
-The test assembles all three example programs, checks their bytes against the
-shipped `.hex` files, and loads them through the programming pins. It also checks
-scan timing, simultaneous output updates, marker retention, reset, and faults.
-A successful run prints `PASS`. The transcript is in `test/output/simulation.log`
-and the JUnit results are in `test/results.xml`.
+Both the RTL and gate-level regressions run two tests through the chip's pins.
 
-## View the pins
+- The protocol test assembles and loads all three shipped examples. It checks
+  programming, scan timing, simultaneous output updates, marker retention,
+  reset, and faults.
+- The instruction test executes every byte from `0x00` through `0xFF` in 16
+  contexts each. It varies the inputs, working outputs, markers, and starting
+  accumulator, then compares each cycle with a Python model. The 4,096 cases
+  include reads of Q1–Q3, reads and writes of M2/M3, and all reserved opcodes.
+
+Each test prints `PASS` on success. See `test/output/simulation.log` for the
+transcript and `test/results.xml` for the two individual results.
+
+## View the protocol test waveform
 
 ```sh
 make -C test trace

@@ -16,8 +16,8 @@ Verilog installed.
 make -C test
 ```
 
-The testbench loads all three example programs through the chip's pins and
-checks their outputs. It prints `PASS` when the checks succeed.
+The regression loads all three example programs through the chip's pins and
+checks all 256 instruction bytes against a reference model.
 [Waveforms and gate-level tests](test/README.md)
 
 ## Run the start/stop example on a board
