@@ -1,0 +1,11 @@
+; M0 remembers a sampled high on I0 across RUN stops / deselection.
+; I1 clears it, with clear dominant. Reset / a new programming session clears M0.
+LD I1
+NOT
+ST M1
+LD I0
+OR M0
+AND M1
+ST M0
+ST Q0
+END

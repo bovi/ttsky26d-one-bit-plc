@@ -1,0 +1,1244 @@
+
+-- Executing script file `reports/area.ys' --
+
+1. Executing Verilog-2005 frontend: src/project.v
+Parsing Verilog input from `src/project.v' to AST representation.
+Generating RTLIL representation for module `\tt_um_bovi_one_bit_plc'.
+Successfully finished Verilog frontend.
+
+2. Executing SYNTH pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \tt_um_bovi_one_bit_plc
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \tt_um_bovi_one_bit_plc
+Removed 0 unused modules.
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 10 switch rules as full_case in process $src/project.v:91$proc$15 in module tt_um_bovi_one_bit_plc.
+Marked 1 switch rules as full_case in process $src/project.v:69$proc$13 in module tt_um_bovi_one_bit_plc.
+Marked 1 switch rules as full_case in process $src/project.v:24$proc$3 in module tt_um_bovi_one_bit_plc.
+Removed a total of 0 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 7 redundant assignments.
+Promoted 8 assignments to connections.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~16 debug messages>
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\tt_um_bovi_one_bit_plc.$src/project.v:91$proc$15'.
+     1/42: $0\working_output[3:0] [3]
+     2/42: $0\markers[3:0] [2]
+     3/42: $0\markers[3:0] [1]
+     4/42: $0\markers[3:0] [0]
+     5/42: $0\working_output[3:0] [1]
+     6/42: $0\working_output[3:0] [0]
+     7/42: $0\markers[3:0] [3]
+     8/42: $5$bitselwrite$pos$src/project.v:138$1[3:0]$43
+     9/42: $5$memwr$\program_memory$src/project.v:137$2_EN[7:0]$46
+    10/42: $5$memwr$\program_memory$src/project.v:137$2_DATA[7:0]$45
+    11/42: $5$memwr$\program_memory$src/project.v:137$2_ADDR[3:0]$44
+    12/42: $4$lookahead\written_mask$14[15:0]$42
+    13/42: $4$memwr$\program_memory$src/project.v:137$2_EN[7:0]$41
+    14/42: $4$memwr$\program_memory$src/project.v:137$2_DATA[7:0]$40
+    15/42: $4$memwr$\program_memory$src/project.v:137$2_ADDR[3:0]$39
+    16/42: $4$bitselwrite$pos$src/project.v:138$1[3:0]$38
+    17/42: $3$lookahead\written_mask$14[15:0]$37
+    18/42: $3$memwr$\program_memory$src/project.v:137$2_EN[7:0]$36
+    19/42: $3$memwr$\program_memory$src/project.v:137$2_DATA[7:0]$35
+    20/42: $3$memwr$\program_memory$src/project.v:137$2_ADDR[3:0]$34
+    21/42: $3$bitselwrite$pos$src/project.v:138$1[3:0]$33
+    22/42: $2$lookahead\written_mask$14[15:0]$32
+    23/42: $2$memwr$\program_memory$src/project.v:137$2_EN[7:0]$31
+    24/42: $2$memwr$\program_memory$src/project.v:137$2_DATA[7:0]$30
+    25/42: $2$memwr$\program_memory$src/project.v:137$2_ADDR[3:0]$29
+    26/42: $2$bitselwrite$pos$src/project.v:138$1[3:0]$28
+    27/42: $0\scan_pulse[0:0]
+    28/42: $1$lookahead\written_mask$14[15:0]$26
+    29/42: $0\previous_write[0:0]
+    30/42: $0\previous_prog_mode[0:0]
+    31/42: $1$memwr$\program_memory$src/project.v:137$2_EN[7:0]$25
+    32/42: $1$memwr$\program_memory$src/project.v:137$2_DATA[7:0]$24
+    33/42: $1$memwr$\program_memory$src/project.v:137$2_ADDR[3:0]$23
+    34/42: $1$bitselwrite$pos$src/project.v:138$1[3:0]$22
+    35/42: $0\phase[1:0]
+    36/42: $0\fault[0:0]
+    37/42: $0\pc[3:0]
+    38/42: $0\accumulator[0:0]
+    39/42: $0\working_output[3:0] [2]
+    40/42: $5$lookahead\written_mask$14[15:0]$47
+    41/42: $0\output_image[3:0]
+    42/42: $0\input_image[3:0]
+Creating decoders for process `\tt_um_bovi_one_bit_plc.$src/project.v:69$proc$13'.
+     1/2: $1\source_value[0:0]
+     2/2: $1\source_valid[0:0]
+Creating decoders for process `\tt_um_bovi_one_bit_plc.$src/project.v:24$proc$3'.
+     1/4: $0\data_sync[7:0]
+     2/4: $0\data_meta[7:0]
+     3/4: $0\ui_sync[7:0]
+     4/4: $0\ui_meta[7:0]
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\tt_um_bovi_one_bit_plc.\source_value' from process `\tt_um_bovi_one_bit_plc.$src/project.v:69$proc$13'.
+No latch inferred for signal `\tt_um_bovi_one_bit_plc.\source_valid' from process `\tt_um_bovi_one_bit_plc.$src/project.v:69$proc$13'.
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\tt_um_bovi_one_bit_plc.\previous_prog_mode' using process `\tt_um_bovi_one_bit_plc.$src/project.v:91$proc$15'.
+  created $dff cell `$procdff$772' with positive edge clock.
+Creating register for signal `\tt_um_bovi_one_bit_plc.\previous_write' using process `\tt_um_bovi_one_bit_plc.$src/project.v:91$proc$15'.
+  created $dff cell `$procdff$773' with positive edge clock.
+Creating register for signal `\tt_um_bovi_one_bit_plc.\written_mask' using process `\tt_um_bovi_one_bit_plc.$src/project.v:91$proc$15'.
+  created $dff cell `$procdff$774' with positive edge clock.
+Creating register for signal `\tt_um_bovi_one_bit_plc.\input_image' using process `\tt_um_bovi_one_bit_plc.$src/project.v:91$proc$15'.
+  created $dff cell `$procdff$775' with positive edge clock.
+Creating register for signal `\tt_um_bovi_one_bit_plc.\output_image' using process `\tt_um_bovi_one_bit_plc.$src/project.v:91$proc$15'.
+  created $dff cell `$procdff$776' with positive edge clock.
+Creating register for signal `\tt_um_bovi_one_bit_plc.\working_output' using process `\tt_um_bovi_one_bit_plc.$src/project.v:91$proc$15'.
+  created $dff cell `$procdff$777' with positive edge clock.
+Creating register for signal `\tt_um_bovi_one_bit_plc.\markers' using process `\tt_um_bovi_one_bit_plc.$src/project.v:91$proc$15'.
+  created $dff cell `$procdff$778' with positive edge clock.
+Creating register for signal `\tt_um_bovi_one_bit_plc.\accumulator' using process `\tt_um_bovi_one_bit_plc.$src/project.v:91$proc$15'.
+  created $dff cell `$procdff$779' with positive edge clock.
+Creating register for signal `\tt_um_bovi_one_bit_plc.\pc' using process `\tt_um_bovi_one_bit_plc.$src/project.v:91$proc$15'.
+  created $dff cell `$procdff$780' with positive edge clock.
+Creating register for signal `\tt_um_bovi_one_bit_plc.\scan_pulse' using process `\tt_um_bovi_one_bit_plc.$src/project.v:91$proc$15'.
+  created $dff cell `$procdff$781' with positive edge clock.
+Creating register for signal `\tt_um_bovi_one_bit_plc.\fault' using process `\tt_um_bovi_one_bit_plc.$src/project.v:91$proc$15'.
+  created $dff cell `$procdff$782' with positive edge clock.
+Creating register for signal `\tt_um_bovi_one_bit_plc.\phase' using process `\tt_um_bovi_one_bit_plc.$src/project.v:91$proc$15'.
+  created $dff cell `$procdff$783' with positive edge clock.
+Creating register for signal `\tt_um_bovi_one_bit_plc.$bitselwrite$pos$src/project.v:138$1' using process `\tt_um_bovi_one_bit_plc.$src/project.v:91$proc$15'.
+  created $dff cell `$procdff$784' with positive edge clock.
+Creating register for signal `\tt_um_bovi_one_bit_plc.$memwr$\program_memory$src/project.v:137$2_ADDR' using process `\tt_um_bovi_one_bit_plc.$src/project.v:91$proc$15'.
+  created $dff cell `$procdff$785' with positive edge clock.
+Creating register for signal `\tt_um_bovi_one_bit_plc.$memwr$\program_memory$src/project.v:137$2_DATA' using process `\tt_um_bovi_one_bit_plc.$src/project.v:91$proc$15'.
+  created $dff cell `$procdff$786' with positive edge clock.
+Creating register for signal `\tt_um_bovi_one_bit_plc.$memwr$\program_memory$src/project.v:137$2_EN' using process `\tt_um_bovi_one_bit_plc.$src/project.v:91$proc$15'.
+  created $dff cell `$procdff$787' with positive edge clock.
+Creating register for signal `\tt_um_bovi_one_bit_plc.$lookahead\written_mask$14' using process `\tt_um_bovi_one_bit_plc.$src/project.v:91$proc$15'.
+  created $dff cell `$procdff$788' with positive edge clock.
+Creating register for signal `\tt_um_bovi_one_bit_plc.\ui_meta' using process `\tt_um_bovi_one_bit_plc.$src/project.v:24$proc$3'.
+  created $dff cell `$procdff$789' with positive edge clock.
+Creating register for signal `\tt_um_bovi_one_bit_plc.\ui_sync' using process `\tt_um_bovi_one_bit_plc.$src/project.v:24$proc$3'.
+  created $dff cell `$procdff$790' with positive edge clock.
+Creating register for signal `\tt_um_bovi_one_bit_plc.\data_meta' using process `\tt_um_bovi_one_bit_plc.$src/project.v:24$proc$3'.
+  created $dff cell `$procdff$791' with positive edge clock.
+Creating register for signal `\tt_um_bovi_one_bit_plc.\data_sync' using process `\tt_um_bovi_one_bit_plc.$src/project.v:24$proc$3'.
+  created $dff cell `$procdff$792' with positive edge clock.
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 14 empty switches in `\tt_um_bovi_one_bit_plc.$src/project.v:91$proc$15'.
+Removing empty process `tt_um_bovi_one_bit_plc.$src/project.v:91$proc$15'.
+Found and cleaned up 1 empty switch in `\tt_um_bovi_one_bit_plc.$src/project.v:69$proc$13'.
+Removing empty process `tt_um_bovi_one_bit_plc.$src/project.v:69$proc$13'.
+Found and cleaned up 1 empty switch in `\tt_um_bovi_one_bit_plc.$src/project.v:24$proc$3'.
+Removing empty process `tt_um_bovi_one_bit_plc.$src/project.v:24$proc$3'.
+Cleaned up 16 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_bovi_one_bit_plc.
+<suppressed ~97 debug messages>
+
+2.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_bovi_one_bit_plc.
+
+2.4. Executing CHECK pass (checking for obvious problems).
+Checking module tt_um_bovi_one_bit_plc...
+Found and reported 0 problems.
+
+2.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_bovi_one_bit_plc..
+Removed 27 unused cells and 254 unused wires.
+<suppressed ~28 debug messages>
+
+2.6. Executing OPT pass (performing simple optimizations).
+
+2.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_bovi_one_bit_plc.
+
+2.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_bovi_one_bit_plc'.
+Computing hashes of 345 cells of `\tt_um_bovi_one_bit_plc'.
+Finding duplicate cells in `\tt_um_bovi_one_bit_plc'.
+Computing hashes of 260 cells of `\tt_um_bovi_one_bit_plc'.
+Finding duplicate cells in `\tt_um_bovi_one_bit_plc'.
+Computing hashes of 251 cells of `\tt_um_bovi_one_bit_plc'.
+Finding duplicate cells in `\tt_um_bovi_one_bit_plc'.
+<suppressed ~282 debug messages>
+Removed a total of 94 cells.
+
+2.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tt_um_bovi_one_bit_plc..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$474.
+    dead port 2/2 on $mux $procmux$468.
+    dead port 2/2 on $mux $procmux$462.
+    dead port 2/2 on $mux $procmux$456.
+    dead port 2/2 on $mux $procmux$441.
+    dead port 2/2 on $mux $procmux$438.
+    dead port 2/2 on $mux $procmux$432.
+    dead port 2/2 on $mux $procmux$429.
+    dead port 2/2 on $mux $procmux$423.
+    dead port 2/2 on $mux $procmux$420.
+    dead port 2/2 on $mux $procmux$414.
+    dead port 2/2 on $mux $procmux$411.
+    dead port 2/2 on $mux $procmux$393.
+    dead port 2/2 on $mux $procmux$390.
+    dead port 1/2 on $mux $procmux$387.
+    dead port 2/2 on $mux $procmux$381.
+    dead port 2/2 on $mux $procmux$378.
+    dead port 1/2 on $mux $procmux$375.
+    dead port 2/2 on $mux $procmux$369.
+    dead port 2/2 on $mux $procmux$366.
+    dead port 1/2 on $mux $procmux$363.
+    dead port 2/2 on $mux $procmux$357.
+    dead port 2/2 on $mux $procmux$354.
+    dead port 1/2 on $mux $procmux$351.
+    dead port 2/2 on $mux $procmux$345.
+    dead port 2/2 on $mux $procmux$342.
+    dead port 1/2 on $mux $procmux$339.
+    dead port 2/2 on $mux $procmux$336.
+    dead port 2/2 on $mux $procmux$330.
+    dead port 2/2 on $mux $procmux$327.
+    dead port 1/2 on $mux $procmux$324.
+    dead port 2/2 on $mux $procmux$321.
+    dead port 2/2 on $mux $procmux$315.
+    dead port 2/2 on $mux $procmux$312.
+    dead port 1/2 on $mux $procmux$309.
+    dead port 2/2 on $mux $procmux$306.
+    dead port 2/2 on $mux $procmux$687.
+    dead port 2/2 on $mux $procmux$684.
+    dead port 1/2 on $mux $procmux$681.
+    dead port 2/2 on $mux $procmux$678.
+Removed 40 multiplexer ports.
+<suppressed ~210 debug messages>
+
+2.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tt_um_bovi_one_bit_plc.
+    New ctrl vector for $pmux cell $procmux$745: $auto$opt_reduce.cc:137:opt_pmux$795
+    New ctrl vector for $pmux cell $procmux$551: $auto$opt_reduce.cc:137:opt_pmux$797
+    New ctrl vector for $pmux cell $procmux$548: { $auto$opt_reduce.cc:137:opt_pmux$799 $procmux$560_CTRL $procmux$622_CMP $procmux$623_CMP $procmux$624_CMP $procmux$625_CMP }
+    New ctrl vector for $pmux cell $procmux$545: { $auto$opt_reduce.cc:137:opt_pmux$801 $procmux$692_CMP }
+    Consolidated identical input bits for $mux cell $procmux$304:
+      Old ports: A=8'00000000, B=8'11111111, Y=$procmux$304_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$304_Y [0]
+      New connections: $procmux$304_Y [7:1] = { $procmux$304_Y [0] $procmux$304_Y [0] $procmux$304_Y [0] $procmux$304_Y [0] $procmux$304_Y [0] $procmux$304_Y [0] $procmux$304_Y [0] }
+    New ctrl vector for $pmux cell $procmux$690: { $procmux$691_CMP $auto$opt_reduce.cc:137:opt_pmux$803 }
+  Optimizing cells in module \tt_um_bovi_one_bit_plc.
+    Consolidated identical input bits for $mux cell $procmux$360:
+      Old ports: A=8'00000000, B=$5$memwr$\program_memory$src/project.v:137$2_EN[7:0]$46, Y=$procmux$360_Y
+      New ports: A=1'0, B=$procmux$304_Y [0], Y=$procmux$360_Y [0]
+      New connections: $procmux$360_Y [7:1] = { $procmux$360_Y [0] $procmux$360_Y [0] $procmux$360_Y [0] $procmux$360_Y [0] $procmux$360_Y [0] $procmux$360_Y [0] $procmux$360_Y [0] }
+  Optimizing cells in module \tt_um_bovi_one_bit_plc.
+    Consolidated identical input bits for $mux cell $procmux$417:
+      Old ports: A=$4$memwr$\program_memory$src/project.v:137$2_EN[7:0]$41, B=8'00000000, Y=$procmux$417_Y
+      New ports: A=$procmux$360_Y [0], B=1'0, Y=$procmux$417_Y [0]
+      New connections: $procmux$417_Y [7:1] = { $procmux$417_Y [0] $procmux$417_Y [0] $procmux$417_Y [0] $procmux$417_Y [0] $procmux$417_Y [0] $procmux$417_Y [0] $procmux$417_Y [0] }
+  Optimizing cells in module \tt_um_bovi_one_bit_plc.
+    Consolidated identical input bits for $mux cell $procmux$459:
+      Old ports: A=8'00000000, B=$3$memwr$\program_memory$src/project.v:137$2_EN[7:0]$36, Y=$procmux$459_Y
+      New ports: A=1'0, B=$procmux$417_Y [0], Y=$procmux$459_Y [0]
+      New connections: $procmux$459_Y [7:1] = { $procmux$459_Y [0] $procmux$459_Y [0] $procmux$459_Y [0] $procmux$459_Y [0] $procmux$459_Y [0] $procmux$459_Y [0] $procmux$459_Y [0] }
+  Optimizing cells in module \tt_um_bovi_one_bit_plc.
+    Consolidated identical input bits for $mux cell $procmux$510:
+      Old ports: A=8'00000000, B=$2$memwr$\program_memory$src/project.v:137$2_EN[7:0]$31, Y=$0$memwr$\program_memory$src/project.v:137$2_EN[7:0]$19
+      New ports: A=1'0, B=$procmux$459_Y [0], Y=$0$memwr$\program_memory$src/project.v:137$2_EN[7:0]$19 [0]
+      New connections: $0$memwr$\program_memory$src/project.v:137$2_EN[7:0]$19 [7:1] = { $0$memwr$\program_memory$src/project.v:137$2_EN[7:0]$19 [0] $0$memwr$\program_memory$src/project.v:137$2_EN[7:0]$19 [0] $0$memwr$\program_memory$src/project.v:137$2_EN[7:0]$19 [0] $0$memwr$\program_memory$src/project.v:137$2_EN[7:0]$19 [0] $0$memwr$\program_memory$src/project.v:137$2_EN[7:0]$19 [0] $0$memwr$\program_memory$src/project.v:137$2_EN[7:0]$19 [0] $0$memwr$\program_memory$src/project.v:137$2_EN[7:0]$19 [0] }
+  Optimizing cells in module \tt_um_bovi_one_bit_plc.
+Performed a total of 10 changes.
+
+2.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_bovi_one_bit_plc'.
+Computing hashes of 216 cells of `\tt_um_bovi_one_bit_plc'.
+Finding duplicate cells in `\tt_um_bovi_one_bit_plc'.
+Computing hashes of 213 cells of `\tt_um_bovi_one_bit_plc'.
+Finding duplicate cells in `\tt_um_bovi_one_bit_plc'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+2.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_bovi_one_bit_plc..
+Removed 0 unused cells and 129 unused wires.
+<suppressed ~1 debug messages>
+
+2.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_bovi_one_bit_plc.
+
+2.6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tt_um_bovi_one_bit_plc..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~172 debug messages>
+
+2.6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tt_um_bovi_one_bit_plc.
+    New ctrl vector for $pmux cell $procmux$548: { $auto$opt_reduce.cc:137:opt_pmux$805 $procmux$119_CTRL $auto$opt_reduce.cc:137:opt_pmux$799 }
+  Optimizing cells in module \tt_um_bovi_one_bit_plc.
+Performed a total of 1 changes.
+
+2.6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_bovi_one_bit_plc'.
+Computing hashes of 214 cells of `\tt_um_bovi_one_bit_plc'.
+Finding duplicate cells in `\tt_um_bovi_one_bit_plc'.
+Removed a total of 0 cells.
+
+2.6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_bovi_one_bit_plc..
+
+2.6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_bovi_one_bit_plc.
+
+2.6.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.6.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tt_um_bovi_one_bit_plc..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~167 debug messages>
+
+2.6.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tt_um_bovi_one_bit_plc.
+Performed a total of 0 changes.
+
+2.6.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_bovi_one_bit_plc'.
+Computing hashes of 214 cells of `\tt_um_bovi_one_bit_plc'.
+Finding duplicate cells in `\tt_um_bovi_one_bit_plc'.
+Removed a total of 0 cells.
+
+2.6.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.6.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_bovi_one_bit_plc..
+
+2.6.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_bovi_one_bit_plc.
+
+2.6.23. Finished fast OPT passes. (There is nothing left to do.)
+
+2.7. Executing FSM pass (extract and optimize FSM).
+
+2.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+Found FSM state register tt_um_bovi_one_bit_plc.phase.
+
+2.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+Extracting FSM `\phase' from module `\tt_um_bovi_one_bit_plc'.
+  found $dff cell for state register: $procdff$783
+  root of input selection tree: $0\phase[1:0]
+  found reset state: 2'00 (guessed from mux tree)
+  found ctrl input: \rst_n
+  found state code: 2'00
+  found ctrl input: \ena
+  found ctrl input: \enter_programming
+  found ctrl input: \active_prog_mode
+  found ctrl input: $procmux$124_CMP
+  found ctrl input: $procmux$121_CMP
+  found ctrl input: $procmux$211_CMP
+  found ctrl input: $procmux$525_CMP
+  found state code: 2'10
+  found state code: 2'01
+  found ctrl output: $procmux$196_CMP
+  found ctrl output: $procmux$121_CMP
+  found ctrl output: $procmux$211_CMP
+  ctrl inputs: { $procmux$525_CMP $procmux$124_CMP \enter_programming \active_prog_mode \rst_n \ena }
+  ctrl outputs: { $procmux$211_CMP $procmux$196_CMP $procmux$121_CMP $0\phase[1:0] }
+  transition:       2'00 6'----0- ->       2'00 5'10000
+  transition:       2'00 6'----10 ->       2'00 5'10000
+  transition:       2'00 6'-00011 ->       2'01 5'10001
+  transition:       2'00 6'-10011 ->       2'00 5'10000
+  transition:       2'00 6'--0111 ->       2'00 5'10000
+  transition:       2'00 6'--1-11 ->       2'00 5'10000
+  transition:       2'10 6'----0- ->       2'00 5'01000
+  transition:       2'10 6'----10 ->       2'00 5'01000
+  transition:       2'10 6'-00011 ->       2'00 5'01000
+  transition:       2'10 6'-10011 ->       2'00 5'01000
+  transition:       2'10 6'--0111 ->       2'00 5'01000
+  transition:       2'10 6'--1-11 ->       2'00 5'01000
+  transition:       2'01 6'----0- ->       2'00 5'00100
+  transition:       2'01 6'----10 ->       2'00 5'00100
+  transition:       2'01 6'000011 ->       2'01 5'00101
+  transition:       2'01 6'100011 ->       2'10 5'00110
+  transition:       2'01 6'-10011 ->       2'00 5'00100
+  transition:       2'01 6'--0111 ->       2'00 5'00100
+  transition:       2'01 6'--1-11 ->       2'00 5'00100
+
+2.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\phase$806' from module `\tt_um_bovi_one_bit_plc'.
+  Merging pattern 6'-00011 and 6'-10011 from group (1 0 5'01000).
+  Merging pattern 6'-10011 and 6'-00011 from group (1 0 5'01000).
+  Merging pattern 6'--0011 and 6'--0111 from group (1 0 5'01000).
+  Merging pattern 6'--0111 and 6'--0011 from group (1 0 5'01000).
+  Merging pattern 6'--0-11 and 6'--1-11 from group (1 0 5'01000).
+  Merging pattern 6'--1-11 and 6'--0-11 from group (1 0 5'01000).
+  Merging pattern 6'----10 and 6'----11 from group (1 0 5'01000).
+  Merging pattern 6'----11 and 6'----10 from group (1 0 5'01000).
+  Merging pattern 6'----0- and 6'----1- from group (1 0 5'01000).
+  Merging pattern 6'----1- and 6'----0- from group (1 0 5'01000).
+
+2.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_bovi_one_bit_plc..
+Removed 11 unused cells and 11 unused wires.
+<suppressed ~12 debug messages>
+
+2.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\phase$806' from module `\tt_um_bovi_one_bit_plc'.
+  Removing unused output signal $0\phase[1:0] [0].
+  Removing unused output signal $0\phase[1:0] [1].
+
+2.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+Recoding FSM `$fsm$\phase$806' from module `\tt_um_bovi_one_bit_plc' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  00 -> --1
+  10 -> -1-
+  01 -> 1--
+
+2.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+FSM `$fsm$\phase$806' from module `tt_um_bovi_one_bit_plc':
+-------------------------------------
+
+  Information on FSM $fsm$\phase$806 (\phase):
+
+  Number of input signals:    6
+  Number of output signals:   3
+  Number of state bits:       3
+
+  Input signals:
+    0: \ena
+    1: \rst_n
+    2: \active_prog_mode
+    3: \enter_programming
+    4: $procmux$124_CMP
+    5: $procmux$525_CMP
+
+  Output signals:
+    0: $procmux$121_CMP
+    1: $procmux$196_CMP
+    2: $procmux$211_CMP
+
+  State encoding:
+    0:      3'--1  <RESET STATE>
+    1:      3'-1-
+    2:      3'1--
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 6'----10   ->     0 3'100
+      1:     0 6'-10011   ->     0 3'100
+      2:     0 6'--0111   ->     0 3'100
+      3:     0 6'--1-11   ->     0 3'100
+      4:     0 6'----0-   ->     0 3'100
+      5:     0 6'-00011   ->     2 3'100
+      6:     1 6'------   ->     0 3'010
+      7:     2 6'----10   ->     0 3'001
+      8:     2 6'-10011   ->     0 3'001
+      9:     2 6'--0111   ->     0 3'001
+     10:     2 6'--1-11   ->     0 3'001
+     11:     2 6'----0-   ->     0 3'001
+     12:     2 6'100011   ->     1 3'001
+     13:     2 6'000011   ->     2 3'001
+
+-------------------------------------
+
+2.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+Mapping FSM `$fsm$\phase$806' from module `\tt_um_bovi_one_bit_plc'.
+
+2.8. Executing OPT pass (performing simple optimizations).
+
+2.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_bovi_one_bit_plc.
+<suppressed ~1 debug messages>
+
+2.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_bovi_one_bit_plc'.
+Computing hashes of 217 cells of `\tt_um_bovi_one_bit_plc'.
+Finding duplicate cells in `\tt_um_bovi_one_bit_plc'.
+Removed a total of 0 cells.
+
+2.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tt_um_bovi_one_bit_plc..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~159 debug messages>
+
+2.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tt_um_bovi_one_bit_plc.
+Performed a total of 0 changes.
+
+2.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_bovi_one_bit_plc'.
+Computing hashes of 217 cells of `\tt_um_bovi_one_bit_plc'.
+Finding duplicate cells in `\tt_um_bovi_one_bit_plc'.
+Removed a total of 0 cells.
+
+2.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$792 ($dff) from module tt_um_bovi_one_bit_plc (D = \data_meta, Q = \data_sync, rval = 8'00000000).
+Adding SRST signal on $procdff$791 ($dff) from module tt_um_bovi_one_bit_plc (D = \uio_in, Q = \data_meta, rval = 8'00000000).
+Adding SRST signal on $procdff$790 ($dff) from module tt_um_bovi_one_bit_plc (D = \ui_meta, Q = \ui_sync, rval = 8'00000000).
+Adding SRST signal on $procdff$789 ($dff) from module tt_um_bovi_one_bit_plc (D = \ui_in, Q = \ui_meta, rval = 8'00000000).
+Adding SRST signal on $procdff$782 ($dff) from module tt_um_bovi_one_bit_plc (D = $procmux$587_Y, Q = \fault, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$843 ($sdff) from module tt_um_bovi_one_bit_plc (D = $procmux$584_Y, Q = \fault).
+Adding SRST signal on $procdff$781 ($dff) from module tt_um_bovi_one_bit_plc (D = $procmux$483_Y, Q = \scan_pulse, rval = 1'0).
+Adding SRST signal on $procdff$780 ($dff) from module tt_um_bovi_one_bit_plc (D = $procmux$595_Y, Q = \pc, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$866 ($sdff) from module tt_um_bovi_one_bit_plc (D = $src/project.v:195$add$77_Y, Q = \pc).
+Adding SRST signal on $procdff$779 ($dff) from module tt_um_bovi_one_bit_plc (D = $procmux$615_Y, Q = \accumulator, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$876 ($sdff) from module tt_um_bovi_one_bit_plc (D = $procmux$615_Y, Q = \accumulator).
+Adding SRST signal on $procdff$778 ($dff) from module tt_um_bovi_one_bit_plc (D = { $procmux$282_Y $procmux$132_Y $procmux$160_Y $procmux$189_Y }, Q = \markers, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$890 ($sdff) from module tt_um_bovi_one_bit_plc (D = $procmux$129_Y, Q = \markers [2]).
+Adding EN signal on $auto$ff.cc:337:slice$890 ($sdff) from module tt_um_bovi_one_bit_plc (D = $procmux$157_Y, Q = \markers [1]).
+Adding EN signal on $auto$ff.cc:337:slice$890 ($sdff) from module tt_um_bovi_one_bit_plc (D = $procmux$186_Y, Q = \markers [0]).
+Adding EN signal on $auto$ff.cc:337:slice$890 ($sdff) from module tt_um_bovi_one_bit_plc (D = $procmux$279_Y, Q = \markers [3]).
+Adding SRST signal on $procdff$777 ($dff) from module tt_um_bovi_one_bit_plc (D = { $procmux$80_Y $procmux$643_Y $procmux$195_Y $procmux$228_Y }, Q = \working_output, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$943 ($sdff) from module tt_um_bovi_one_bit_plc (D = $procmux$195_Y, Q = \working_output [1]).
+Adding EN signal on $auto$ff.cc:337:slice$943 ($sdff) from module tt_um_bovi_one_bit_plc (D = $procmux$228_Y, Q = \working_output [0]).
+Adding EN signal on $auto$ff.cc:337:slice$943 ($sdff) from module tt_um_bovi_one_bit_plc (D = $procmux$80_Y, Q = \working_output [3]).
+Adding EN signal on $auto$ff.cc:337:slice$943 ($sdff) from module tt_um_bovi_one_bit_plc (D = $procmux$643_Y, Q = \working_output [2]).
+Adding SRST signal on $procdff$776 ($dff) from module tt_um_bovi_one_bit_plc (D = $procmux$690_Y, Q = \output_image, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$986 ($sdff) from module tt_um_bovi_one_bit_plc (D = $procmux$690_Y, Q = \output_image).
+Adding SRST signal on $procdff$775 ($dff) from module tt_um_bovi_one_bit_plc (D = $procmux$712_Y, Q = \input_image, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$996 ($sdff) from module tt_um_bovi_one_bit_plc (D = \ui_sync [3:0], Q = \input_image).
+Adding SRST signal on $procdff$774 ($dff) from module tt_um_bovi_one_bit_plc (D = $2$lookahead\written_mask$14[15:0]$32, Q = \written_mask, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$1004 ($sdff) from module tt_um_bovi_one_bit_plc (D = $3$lookahead\written_mask$14[15:0]$37, Q = \written_mask).
+Adding SRST signal on $procdff$773 ($dff) from module tt_um_bovi_one_bit_plc (D = \active_write, Q = \previous_write, rval = 1'0).
+Adding SRST signal on $procdff$772 ($dff) from module tt_um_bovi_one_bit_plc (D = \active_prog_mode, Q = \previous_prog_mode, rval = 1'0).
+
+2.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_bovi_one_bit_plc..
+Removed 66 unused cells and 66 unused wires.
+<suppressed ~67 debug messages>
+
+2.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_bovi_one_bit_plc.
+<suppressed ~21 debug messages>
+
+2.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tt_um_bovi_one_bit_plc..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~85 debug messages>
+
+2.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tt_um_bovi_one_bit_plc.
+Performed a total of 0 changes.
+
+2.8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_bovi_one_bit_plc'.
+Computing hashes of 230 cells of `\tt_um_bovi_one_bit_plc'.
+Finding duplicate cells in `\tt_um_bovi_one_bit_plc'.
+Computing hashes of 198 cells of `\tt_um_bovi_one_bit_plc'.
+Finding duplicate cells in `\tt_um_bovi_one_bit_plc'.
+Computing hashes of 194 cells of `\tt_um_bovi_one_bit_plc'.
+Finding duplicate cells in `\tt_um_bovi_one_bit_plc'.
+<suppressed ~108 debug messages>
+Removed a total of 36 cells.
+
+2.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_bovi_one_bit_plc..
+Removed 1 unused cells and 37 unused wires.
+<suppressed ~2 debug messages>
+
+2.8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_bovi_one_bit_plc.
+
+2.8.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.8.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tt_um_bovi_one_bit_plc..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~85 debug messages>
+
+2.8.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tt_um_bovi_one_bit_plc.
+Performed a total of 0 changes.
+
+2.8.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_bovi_one_bit_plc'.
+Computing hashes of 193 cells of `\tt_um_bovi_one_bit_plc'.
+Finding duplicate cells in `\tt_um_bovi_one_bit_plc'.
+Removed a total of 0 cells.
+
+2.8.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.8.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_bovi_one_bit_plc..
+
+2.8.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_bovi_one_bit_plc.
+
+2.8.23. Finished fast OPT passes. (There is nothing left to do.)
+
+2.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 8) from FF cell tt_um_bovi_one_bit_plc.$auto$ff.cc:337:slice$841 ($sdff).
+Removed top 1 bits (of 8) from FF cell tt_um_bovi_one_bit_plc.$auto$ff.cc:337:slice$842 ($sdff).
+Removed top 1 bits (of 4) from port B of cell tt_um_bovi_one_bit_plc.$auto$fsm_map.cc:77:implement_pattern_cache$820 ($eq).
+Converting cell tt_um_bovi_one_bit_plc.$src/project.v:138$neg$52 ($neg) from signed to unsigned.
+Removed top 1 bits (of 5) from port A of cell tt_um_bovi_one_bit_plc.$src/project.v:138$neg$52 ($neg).
+Removed top 4 bits (of 6) from port B of cell tt_um_bovi_one_bit_plc.$auto$fsm_map.cc:77:implement_pattern_cache$831 ($eq).
+Removed top 3 bits (of 5) from port B of cell tt_um_bovi_one_bit_plc.$auto$fsm_map.cc:77:implement_pattern_cache$835 ($eq).
+Removed top 1 bits (of 2) from port B of cell tt_um_bovi_one_bit_plc.$auto$simple.cc:214:make_patterns_logic$846 ($ne).
+Removed top 3 bits (of 4) from port B of cell tt_um_bovi_one_bit_plc.$src/project.v:195$add$77 ($add).
+Removed top 5 bits (of 6) from port B of cell tt_um_bovi_one_bit_plc.$auto$simple.cc:214:make_patterns_logic$887 ($ne).
+Removed top 1 bits (of 2) from port B of cell tt_um_bovi_one_bit_plc.$auto$simple.cc:214:make_patterns_logic$954 ($ne).
+Removed top 1 bits (of 2) from port B of cell tt_um_bovi_one_bit_plc.$auto$simple.cc:214:make_patterns_logic$956 ($ne).
+Removed top 1 bits (of 2) from port B of cell tt_um_bovi_one_bit_plc.$auto$simple.cc:214:make_patterns_logic$965 ($ne).
+Removed top 1 bits (of 2) from port B of cell tt_um_bovi_one_bit_plc.$auto$simple.cc:214:make_patterns_logic$974 ($ne).
+Removed top 1 bits (of 2) from port B of cell tt_um_bovi_one_bit_plc.$auto$simple.cc:214:make_patterns_logic$983 ($ne).
+Removed top 1 bits (of 4) from port B of cell tt_um_bovi_one_bit_plc.$procmux$621_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell tt_um_bovi_one_bit_plc.$procmux$622_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell tt_um_bovi_one_bit_plc.$procmux$623_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell tt_um_bovi_one_bit_plc.$procmux$624_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell tt_um_bovi_one_bit_plc.$procmux$625_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell tt_um_bovi_one_bit_plc.$procmux$656_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell tt_um_bovi_one_bit_plc.$procmux$656_CMP1 ($eq).
+Removed top 3 bits (of 4) from port B of cell tt_um_bovi_one_bit_plc.$procmux$742_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell tt_um_bovi_one_bit_plc.$procmux$752_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell tt_um_bovi_one_bit_plc.$procmux$753_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell tt_um_bovi_one_bit_plc.$procmux$754_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell tt_um_bovi_one_bit_plc.$procmux$755_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell tt_um_bovi_one_bit_plc.$procmux$756_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell tt_um_bovi_one_bit_plc.$procmux$757_CMP0 ($eq).
+
+2.10. Executing PEEPOPT pass (run peephole optimizers).
+
+2.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_bovi_one_bit_plc..
+
+2.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module tt_um_bovi_one_bit_plc:
+  creating $macc model for $src/project.v:195$add$77 ($add).
+  creating $macc model for $src/project.v:138$neg$52 ($neg).
+  creating $alu model for $macc $src/project.v:138$neg$52.
+  creating $alu model for $macc $src/project.v:195$add$77.
+  creating $alu cell for $src/project.v:195$add$77: $auto$alumacc.cc:578:replace_alu$1014
+  creating $alu cell for $src/project.v:138$neg$52: $auto$alumacc.cc:578:replace_alu$1017
+  created 2 $alu and 0 $macc cells.
+
+2.13. Executing SHARE pass (SAT-based resource sharing).
+
+2.14. Executing OPT pass (performing simple optimizations).
+
+2.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_bovi_one_bit_plc.
+
+2.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_bovi_one_bit_plc'.
+Computing hashes of 193 cells of `\tt_um_bovi_one_bit_plc'.
+Finding duplicate cells in `\tt_um_bovi_one_bit_plc'.
+Removed a total of 0 cells.
+
+2.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tt_um_bovi_one_bit_plc..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~85 debug messages>
+
+2.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tt_um_bovi_one_bit_plc.
+Performed a total of 0 changes.
+
+2.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_bovi_one_bit_plc'.
+Computing hashes of 193 cells of `\tt_um_bovi_one_bit_plc'.
+Finding duplicate cells in `\tt_um_bovi_one_bit_plc'.
+Removed a total of 0 cells.
+
+2.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_bovi_one_bit_plc..
+
+2.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_bovi_one_bit_plc.
+
+2.14.9. Finished fast OPT passes. (There is nothing left to do.)
+
+2.15. Executing MEMORY pass.
+
+2.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+2.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+2.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+  Analyzing tt_um_bovi_one_bit_plc.program_memory write port 0.
+
+2.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+2.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `\program_memory'[0] in module `\tt_um_bovi_one_bit_plc':
+    no output FF found.
+Checking read port address `\program_memory'[0] in module `\tt_um_bovi_one_bit_plc':
+    merged address FF to cell.
+
+2.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_bovi_one_bit_plc..
+
+2.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+2.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+2.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_bovi_one_bit_plc..
+
+2.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_bovi_one_bit_plc..
+
+2.17. Executing OPT pass (performing simple optimizations).
+
+2.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_bovi_one_bit_plc.
+<suppressed ~62 debug messages>
+
+2.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_bovi_one_bit_plc'.
+Computing hashes of 147 cells of `\tt_um_bovi_one_bit_plc'.
+Finding duplicate cells in `\tt_um_bovi_one_bit_plc'.
+Computing hashes of 144 cells of `\tt_um_bovi_one_bit_plc'.
+Finding duplicate cells in `\tt_um_bovi_one_bit_plc'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+2.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_bovi_one_bit_plc..
+Removed 0 unused cells and 50 unused wires.
+<suppressed ~1 debug messages>
+
+2.17.5. Finished fast OPT passes.
+
+2.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \program_memory in module \tt_um_bovi_one_bit_plc:
+  created 16 $dff cells and 0 static cells of width 8.
+Extracted addr FF from read port 0 of tt_um_bovi_one_bit_plc.program_memory: $\program_memory$rdreg[0]
+  read interface: 1 $dff and 15 $mux cells.
+  write interface: 16 write mux blocks.
+
+2.19. Executing OPT pass (performing simple optimizations).
+
+2.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_bovi_one_bit_plc.
+<suppressed ~8 debug messages>
+
+2.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_bovi_one_bit_plc'.
+Computing hashes of 235 cells of `\tt_um_bovi_one_bit_plc'.
+Finding duplicate cells in `\tt_um_bovi_one_bit_plc'.
+Removed a total of 0 cells.
+
+2.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tt_um_bovi_one_bit_plc..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~75 debug messages>
+
+2.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tt_um_bovi_one_bit_plc.
+    Consolidated identical input bits for $pmux cell $procmux$548:
+      Old ports: A=1'1, B=2'11, Y=$procmux$548_Y
+      New connections: $procmux$548_Y = 1'1
+  Optimizing cells in module \tt_um_bovi_one_bit_plc.
+    Consolidated identical input bits for $mux cell $procmux$545:
+      Old ports: A=1'1, B=$procmux$548_Y, Y=$procmux$545_Y
+      New connections: $procmux$545_Y = 1'1
+  Optimizing cells in module \tt_um_bovi_one_bit_plc.
+Performed a total of 2 changes.
+
+2.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_bovi_one_bit_plc'.
+Computing hashes of 233 cells of `\tt_um_bovi_one_bit_plc'.
+Finding duplicate cells in `\tt_um_bovi_one_bit_plc'.
+Removed a total of 0 cells.
+
+2.19.6. Executing OPT_SHARE pass.
+
+2.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $\program_memory$rdreg[0] ($dff) from module tt_um_bovi_one_bit_plc (D = $auto$rtlil.cc:3333:Mux$1023, Q = $\program_memory$rdreg[0]$q, rval = 4'0000).
+
+2.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_bovi_one_bit_plc..
+Removed 1 unused cells and 39 unused wires.
+<suppressed ~2 debug messages>
+
+2.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_bovi_one_bit_plc.
+<suppressed ~1 debug messages>
+
+2.19.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.19.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tt_um_bovi_one_bit_plc..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~70 debug messages>
+
+2.19.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tt_um_bovi_one_bit_plc.
+Performed a total of 0 changes.
+
+2.19.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_bovi_one_bit_plc'.
+Computing hashes of 232 cells of `\tt_um_bovi_one_bit_plc'.
+Finding duplicate cells in `\tt_um_bovi_one_bit_plc'.
+Removed a total of 0 cells.
+
+2.19.14. Executing OPT_SHARE pass.
+
+2.19.15. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $memory\program_memory[0]$1026 ($dff) from module tt_um_bovi_one_bit_plc (D = \data_sync, Q = \program_memory[0]).
+Adding EN signal on $memory\program_memory[1]$1028 ($dff) from module tt_um_bovi_one_bit_plc (D = \data_sync, Q = \program_memory[1]).
+Adding EN signal on $memory\program_memory[2]$1030 ($dff) from module tt_um_bovi_one_bit_plc (D = \data_sync, Q = \program_memory[2]).
+Adding EN signal on $memory\program_memory[3]$1032 ($dff) from module tt_um_bovi_one_bit_plc (D = \data_sync, Q = \program_memory[3]).
+Adding EN signal on $memory\program_memory[4]$1034 ($dff) from module tt_um_bovi_one_bit_plc (D = \data_sync, Q = \program_memory[4]).
+Adding EN signal on $memory\program_memory[5]$1036 ($dff) from module tt_um_bovi_one_bit_plc (D = \data_sync, Q = \program_memory[5]).
+Adding EN signal on $memory\program_memory[6]$1038 ($dff) from module tt_um_bovi_one_bit_plc (D = \data_sync, Q = \program_memory[6]).
+Adding EN signal on $memory\program_memory[7]$1040 ($dff) from module tt_um_bovi_one_bit_plc (D = \data_sync, Q = \program_memory[7]).
+Adding EN signal on $memory\program_memory[8]$1042 ($dff) from module tt_um_bovi_one_bit_plc (D = \data_sync, Q = \program_memory[8]).
+Adding EN signal on $memory\program_memory[9]$1044 ($dff) from module tt_um_bovi_one_bit_plc (D = \data_sync, Q = \program_memory[9]).
+Adding EN signal on $memory\program_memory[10]$1046 ($dff) from module tt_um_bovi_one_bit_plc (D = \data_sync, Q = \program_memory[10]).
+Adding EN signal on $memory\program_memory[11]$1048 ($dff) from module tt_um_bovi_one_bit_plc (D = \data_sync, Q = \program_memory[11]).
+Adding EN signal on $memory\program_memory[12]$1050 ($dff) from module tt_um_bovi_one_bit_plc (D = \data_sync, Q = \program_memory[12]).
+Adding EN signal on $memory\program_memory[13]$1052 ($dff) from module tt_um_bovi_one_bit_plc (D = \data_sync, Q = \program_memory[13]).
+Adding EN signal on $memory\program_memory[14]$1054 ($dff) from module tt_um_bovi_one_bit_plc (D = \data_sync, Q = \program_memory[14]).
+Adding EN signal on $memory\program_memory[15]$1056 ($dff) from module tt_um_bovi_one_bit_plc (D = \data_sync, Q = \program_memory[15]).
+
+2.19.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_bovi_one_bit_plc..
+Removed 16 unused cells and 16 unused wires.
+<suppressed ~17 debug messages>
+
+2.19.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_bovi_one_bit_plc.
+
+2.19.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.19.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tt_um_bovi_one_bit_plc..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~38 debug messages>
+
+2.19.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tt_um_bovi_one_bit_plc.
+Performed a total of 0 changes.
+
+2.19.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_bovi_one_bit_plc'.
+Computing hashes of 216 cells of `\tt_um_bovi_one_bit_plc'.
+Finding duplicate cells in `\tt_um_bovi_one_bit_plc'.
+Removed a total of 0 cells.
+
+2.19.22. Executing OPT_SHARE pass.
+
+2.19.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.19.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_bovi_one_bit_plc..
+
+2.19.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_bovi_one_bit_plc.
+
+2.19.26. Finished fast OPT passes. (There is nothing left to do.)
+
+2.20. Executing TECHMAP pass (map to technology primitives).
+
+2.20.1. Executing Verilog-2005 frontend: /share/techmap.v
+Parsing Verilog input from `/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+2.20.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $reduce_or.
+Using template $paramod$32a7b7b86c07519b7537abc18e96f0331f97914d\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $dff.
+Using template $paramod$3ace65afedd5f6a6849996376b6c02262a5f23eb\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $and.
+Using template $paramod$constmap:755132e1e0176e7e858cd1a27f41b0eb234485b9$paramod$21c03ec725157176e885a706babcf9521550823c\_90_shift_shiftx for cells of type $shift.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $pmux.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $dffe.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000100 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000101 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~768 debug messages>
+
+2.21. Executing OPT pass (performing simple optimizations).
+
+2.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_bovi_one_bit_plc.
+<suppressed ~357 debug messages>
+
+2.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_bovi_one_bit_plc'.
+Computing hashes of 924 cells of `\tt_um_bovi_one_bit_plc'.
+Finding duplicate cells in `\tt_um_bovi_one_bit_plc'.
+Computing hashes of 817 cells of `\tt_um_bovi_one_bit_plc'.
+Finding duplicate cells in `\tt_um_bovi_one_bit_plc'.
+Computing hashes of 780 cells of `\tt_um_bovi_one_bit_plc'.
+Finding duplicate cells in `\tt_um_bovi_one_bit_plc'.
+Computing hashes of 774 cells of `\tt_um_bovi_one_bit_plc'.
+Finding duplicate cells in `\tt_um_bovi_one_bit_plc'.
+Computing hashes of 773 cells of `\tt_um_bovi_one_bit_plc'.
+Finding duplicate cells in `\tt_um_bovi_one_bit_plc'.
+<suppressed ~453 debug messages>
+Removed a total of 151 cells.
+
+2.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_bovi_one_bit_plc..
+Removed 3 unused cells and 323 unused wires.
+<suppressed ~4 debug messages>
+
+2.21.5. Finished fast OPT passes.
+
+2.22. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `tt_um_bovi_one_bit_plc'. Setting top module to tt_um_bovi_one_bit_plc.
+
+2.22.1. Analyzing design hierarchy..
+Top module:  \tt_um_bovi_one_bit_plc
+
+2.22.2. Analyzing design hierarchy..
+Top module:  \tt_um_bovi_one_bit_plc
+Removed 0 unused modules.
+
+2.23. Printing statistics.
+
+=== tt_um_bovi_one_bit_plc ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      342 wires
+      983 wire bits
+       51 public wires
+      271 public wire bits
+        8 ports
+       43 port bits
+      770 cells
+      131   $_AND_
+      128   $_DFFE_PP_
+        3   $_DFF_P_
+      185   $_MUX_
+       83   $_NOT_
+      157   $_OR_
+       21   $_SDFFE_PN0P_
+        8   $_SDFFE_PP0N_
+        9   $_SDFFE_PP0P_
+       32   $_SDFF_PN0_
+        5   $_SDFF_PP0_
+        8   $_XOR_
+
+2.24. Executing CHECK pass (checking for obvious problems).
+Checking module tt_um_bovi_one_bit_plc...
+Found and reported 0 problems.
+
+3. Executing DFFLIBMAP pass (mapping DFF/DLATCH cells to sequential cells from liberty file).
+  cell sky130_fd_sc_hd__dfxtp_1 (noninv, pins=3, area=20.02) is a direct match for cell type $_DFF_P_.
+  cell sky130_fd_sc_hd__dfrtn_1 (noninv, pins=4, area=25.02) is a direct match for cell type $_DFF_NN0_.
+  cell sky130_fd_sc_hd__dfrtp_1 (noninv, pins=4, area=25.02) is a direct match for cell type $_DFF_PN0_.
+  cell sky130_fd_sc_hd__dfstp_1 (noninv, pins=4, area=26.28) is a direct match for cell type $_DFF_PN1_.
+  cell sky130_fd_sc_hd__edfxtp_1 (noninv, pins=4, area=30.03) is a direct match for cell type $_DFFE_PP_.
+  cell sky130_fd_sc_hd__dfbbn_1 (noninv, pins=6, area=32.53) is a direct match for cell type $_DFFSR_NNN_.
+  cell sky130_fd_sc_hd__dfbbp_1 (noninv, pins=6, area=32.53) is a direct match for cell type $_DFFSR_PNN_.
+  cell sky130_fd_sc_hd__dlxtn_1 (noninv, pins=3, area=15.01) is a direct match for cell type $_DLATCH_N_.
+  cell sky130_fd_sc_hd__lpflow_inputisolatch_1 (noninv, pins=3, area=13.76) is a direct match for cell type $_DLATCH_P_.
+  cell sky130_fd_sc_hd__dlrtn_1 (noninv, pins=4, area=17.52) is a direct match for cell type $_DLATCH_NN0_.
+  cell sky130_fd_sc_hd__dlrtp_1 (noninv, pins=4, area=16.27) is a direct match for cell type $_DLATCH_PN0_.
+  final dff/dlatch cell mappings:
+    unmapped dff/dlatch cell: $_DFF_N_
+    \sky130_fd_sc_hd__dfxtp_1 _DFF_P_ (.CLK( C), .D( D), .Q( Q));
+    \sky130_fd_sc_hd__dfrtn_1 _DFF_NN0_ (.CLK_N( C), .D( D), .Q( Q), .RESET_B( R));
+    unmapped dff/dlatch cell: $_DFF_NN1_
+    unmapped dff/dlatch cell: $_DFF_NP0_
+    unmapped dff/dlatch cell: $_DFF_NP1_
+    \sky130_fd_sc_hd__dfrtp_1 _DFF_PN0_ (.CLK( C), .D( D), .Q( Q), .RESET_B( R));
+    \sky130_fd_sc_hd__dfstp_1 _DFF_PN1_ (.CLK( C), .D( D), .Q( Q), .SET_B( R));
+    unmapped dff/dlatch cell: $_DFF_PP0_
+    unmapped dff/dlatch cell: $_DFF_PP1_
+    unmapped dff/dlatch cell: $_DFFE_NN_
+    unmapped dff/dlatch cell: $_DFFE_NP_
+    unmapped dff/dlatch cell: $_DFFE_PN_
+    \sky130_fd_sc_hd__edfxtp_1 _DFFE_PP_ (.CLK( C), .D( D), .DE( E), .Q( Q));
+    \sky130_fd_sc_hd__dfbbn_1 _DFFSR_NNN_ (.CLK_N( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+    unmapped dff/dlatch cell: $_DFFSR_NNP_
+    unmapped dff/dlatch cell: $_DFFSR_NPN_
+    unmapped dff/dlatch cell: $_DFFSR_NPP_
+    \sky130_fd_sc_hd__dfbbp_1 _DFFSR_PNN_ (.CLK( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+    unmapped dff/dlatch cell: $_DFFSR_PNP_
+    unmapped dff/dlatch cell: $_DFFSR_PPN_
+    unmapped dff/dlatch cell: $_DFFSR_PPP_
+    \sky130_fd_sc_hd__dlxtn_1 _DLATCH_N_ (.D( D), .GATE_N( E), .Q( Q));
+    \sky130_fd_sc_hd__lpflow_inputisolatch_1 _DLATCH_P_ (.D( D), .Q( Q), .SLEEP_B( E));
+    \sky130_fd_sc_hd__dlrtn_1 _DLATCH_NN0_ (.D( D), .GATE_N( E), .Q( Q), .RESET_B( R));
+    unmapped dff/dlatch cell: $_DLATCH_NN1_
+    unmapped dff/dlatch cell: $_DLATCH_NP0_
+    unmapped dff/dlatch cell: $_DLATCH_NP1_
+    \sky130_fd_sc_hd__dlrtp_1 _DLATCH_PN0_ (.D( D), .GATE( E), .Q( Q), .RESET_B( R));
+    unmapped dff/dlatch cell: $_DLATCH_PN1_
+    unmapped dff/dlatch cell: $_DLATCH_PP0_
+    unmapped dff/dlatch cell: $_DLATCH_PP1_
+    unmapped dff/dlatch cell: $_DLATCHSR_NNN_
+    unmapped dff/dlatch cell: $_DLATCHSR_NNP_
+    unmapped dff/dlatch cell: $_DLATCHSR_NPN_
+    unmapped dff/dlatch cell: $_DLATCHSR_NPP_
+    unmapped dff/dlatch cell: $_DLATCHSR_PNN_
+    unmapped dff/dlatch cell: $_DLATCHSR_PNP_
+    unmapped dff/dlatch cell: $_DLATCHSR_PPN_
+    unmapped dff/dlatch cell: $_DLATCHSR_PPP_
+
+3.1. Executing DFFLEGALIZE pass (convert FFs and LATCHes to types supported by the target).
+<suppressed ~24 debug messages>
+Mapping DFF/DLATCH cells in module `\tt_um_bovi_one_bit_plc':
+  mapped 128 $_DFFE_PP_ cells to \sky130_fd_sc_hd__edfxtp_1 cells.
+  mapped 78 $_DFF_P_ cells to \sky130_fd_sc_hd__dfxtp_1 cells.
+
+4. Executing ABC pass (technology mapping using ABC).
+
+4.1. Summary of detected clock domains:
+  883 cells in clk={ }, en={ }, arst={ }, srst={ }
+
+4.2. Extracting gate netlist of module `\tt_um_bovi_one_bit_plc' to `<abc-temp-dir>/input.blif'..
+No matching clock domain found. Not extracting any FF cells.
+
+4.2.1. Executed ABC.
+Extracted 677 gates and 892 wires to a netlist network with 214 inputs and 95 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+4.2.2. Re-integrating ABC results.
+ABC RESULTS:   sky130_fd_sc_hd__a211o_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a211oi_1 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__a21o_1 cells:        6
+ABC RESULTS:   sky130_fd_sc_hd__a21oi_1 cells:       24
+ABC RESULTS:   sky130_fd_sc_hd__a222oi_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a22o_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__a22oi_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a31oi_1 cells:        6
+ABC RESULTS:   sky130_fd_sc_hd__and2_0 cells:       38
+ABC RESULTS:   sky130_fd_sc_hd__and3_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__inv_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__mux2_1 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__mux2i_1 cells:       10
+ABC RESULTS:   sky130_fd_sc_hd__mux4_2 cells:       38
+ABC RESULTS:   sky130_fd_sc_hd__nand2_1 cells:       33
+ABC RESULTS:   sky130_fd_sc_hd__nand2b_1 cells:        7
+ABC RESULTS:   sky130_fd_sc_hd__nand3_1 cells:       14
+ABC RESULTS:   sky130_fd_sc_hd__nand3b_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nand4_1 cells:        7
+ABC RESULTS:   sky130_fd_sc_hd__nor2_1 cells:       61
+ABC RESULTS:   sky130_fd_sc_hd__nor2b_1 cells:        8
+ABC RESULTS:   sky130_fd_sc_hd__nor3_1 cells:        9
+ABC RESULTS:   sky130_fd_sc_hd__nor4_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__nor4b_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o211ai_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o21ai_0 cells:       15
+ABC RESULTS:   sky130_fd_sc_hd__or2_0 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__xor2_1 cells:        2
+ABC RESULTS:        internal signals:      583
+ABC RESULTS:           input signals:      214
+ABC RESULTS:          output signals:       95
+Removing temp directory.
+Removing global temp directory.
+Removed 0 unused cells and 627 unused wires.
+
+5. Executing Liberty frontend: /workspace/scratch/cd9a6d70a81b/eda-tools/sky130_fd_sc_hd__tt_025C_1v80.lib
+Imported 428 cell types from liberty file.
+
+6. Executing CHECK pass (checking for obvious problems).
+Checking module tt_um_bovi_one_bit_plc...
+Found and reported 0 problems.
+{
+   "creator": "Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+   "invocation": "stat -json -liberty /workspace/scratch/cd9a6d70a81b/eda-tools/sky130_fd_sc_hd__tt_025C_1v80.lib ",
+   "modules": {
+      "\\tt_um_bovi_one_bit_plc": {
+         "num_wires":         343,
+         "num_wire_bits":     553,
+         "num_pub_wires":     42,
+         "num_pub_wire_bits": 249,
+         "num_ports":         8,
+         "num_port_bits":     43,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         507,
+         "num_submodules":       0,
+         "area":              7684.870400,
+         "sequential_area":    5405.184000,
+         "num_cells_by_type": {
+            "sky130_fd_sc_hd__a211o_1": 1,
+            "sky130_fd_sc_hd__a211oi_1": 5,
+            "sky130_fd_sc_hd__a21o_1": 6,
+            "sky130_fd_sc_hd__a21oi_1": 24,
+            "sky130_fd_sc_hd__a222oi_1": 1,
+            "sky130_fd_sc_hd__a22o_1": 2,
+            "sky130_fd_sc_hd__a22oi_1": 1,
+            "sky130_fd_sc_hd__a31oi_1": 6,
+            "sky130_fd_sc_hd__and2_0": 38,
+            "sky130_fd_sc_hd__and3_1": 2,
+            "sky130_fd_sc_hd__dfxtp_1": 78,
+            "sky130_fd_sc_hd__edfxtp_1": 128,
+            "sky130_fd_sc_hd__inv_1": 1,
+            "sky130_fd_sc_hd__mux2_1": 4,
+            "sky130_fd_sc_hd__mux2i_1": 10,
+            "sky130_fd_sc_hd__mux4_2": 38,
+            "sky130_fd_sc_hd__nand2_1": 33,
+            "sky130_fd_sc_hd__nand2b_1": 7,
+            "sky130_fd_sc_hd__nand3_1": 14,
+            "sky130_fd_sc_hd__nand3b_1": 1,
+            "sky130_fd_sc_hd__nand4_1": 7,
+            "sky130_fd_sc_hd__nor2_1": 61,
+            "sky130_fd_sc_hd__nor2b_1": 8,
+            "sky130_fd_sc_hd__nor3_1": 9,
+            "sky130_fd_sc_hd__nor4_1": 2,
+            "sky130_fd_sc_hd__nor4b_1": 1,
+            "sky130_fd_sc_hd__o211ai_1": 1,
+            "sky130_fd_sc_hd__o21ai_0": 15,
+            "sky130_fd_sc_hd__or2_0": 1,
+            "sky130_fd_sc_hd__xor2_1": 2
+         }
+      }
+   },
+      "design": {
+         "num_wires":         343,
+         "num_wire_bits":     553,
+         "num_pub_wires":     42,
+         "num_pub_wire_bits": 249,
+         "num_ports":         8,
+         "num_port_bits":     43,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         507,
+         "num_submodules":       0,
+         "area":              7684.870400,
+         "sequential_area":    5405.184000,
+         "num_cells_by_type": {
+            "sky130_fd_sc_hd__a211o_1": 1,
+            "sky130_fd_sc_hd__a211oi_1": 5,
+            "sky130_fd_sc_hd__a21o_1": 6,
+            "sky130_fd_sc_hd__a21oi_1": 24,
+            "sky130_fd_sc_hd__a222oi_1": 1,
+            "sky130_fd_sc_hd__a22o_1": 2,
+            "sky130_fd_sc_hd__a22oi_1": 1,
+            "sky130_fd_sc_hd__a31oi_1": 6,
+            "sky130_fd_sc_hd__and2_0": 38,
+            "sky130_fd_sc_hd__and3_1": 2,
+            "sky130_fd_sc_hd__dfxtp_1": 78,
+            "sky130_fd_sc_hd__edfxtp_1": 128,
+            "sky130_fd_sc_hd__inv_1": 1,
+            "sky130_fd_sc_hd__mux2_1": 4,
+            "sky130_fd_sc_hd__mux2i_1": 10,
+            "sky130_fd_sc_hd__mux4_2": 38,
+            "sky130_fd_sc_hd__nand2_1": 33,
+            "sky130_fd_sc_hd__nand2b_1": 7,
+            "sky130_fd_sc_hd__nand3_1": 14,
+            "sky130_fd_sc_hd__nand3b_1": 1,
+            "sky130_fd_sc_hd__nand4_1": 7,
+            "sky130_fd_sc_hd__nor2_1": 61,
+            "sky130_fd_sc_hd__nor2b_1": 8,
+            "sky130_fd_sc_hd__nor3_1": 9,
+            "sky130_fd_sc_hd__nor4_1": 2,
+            "sky130_fd_sc_hd__nor4b_1": 1,
+            "sky130_fd_sc_hd__o211ai_1": 1,
+            "sky130_fd_sc_hd__o21ai_0": 15,
+            "sky130_fd_sc_hd__or2_0": 1,
+            "sky130_fd_sc_hd__xor2_1": 2
+         }
+      }
+}
+
+7. Executing JSON backend.
+
+End of script. Logfile hash: b226342809, time: 1.22s, user: 1.22s, system: 0.00s
+Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 43% 1x abc (0 sec), 15% 1x dfflibmap (0 sec), ...

@@ -1,0 +1,10 @@
+; Stop-dominant self-hold: Q0 = (I0 OR previous Q0) AND NOT I1.
+; I0 = start, I1 = stop. M0 is overwritten with NOT stop every scan.
+LD I1
+NOT
+ST M0
+LD I0
+OR Q0
+AND M0
+ST Q0
+END

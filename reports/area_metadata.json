@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-30",
+  "library_url": "https://raw.githubusercontent.com/efabless/skywater-pdk-libs-sky130_fd_sc_hd/master/timing/sky130_fd_sc_hd__tt_025C_1v80.lib",
+  "library_sha256": "8e78e14442062dba34d414fca6490b2f6b96038d4510d1438ca44fee31487135",
+  "rtl_sha256": "7ce2403ccc6cfc987d60e3a13ae99a575fdc4685d4fd68ea85ce36b6f97f764f",
+  "standard_cells": 507,
+  "flip_flops": 206,
+  "cell_area_um2": 7684.8704,
+  "tile_area_um2": 17954.72,
+  "qualification": "Preliminary mapping only; no placement, routing, CTS, timing closure or physical signoff."
+}

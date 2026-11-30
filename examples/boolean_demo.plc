@@ -1,0 +1,14 @@
+; Compare four Boolean functions of the same snapshotted inputs.
+; Q0 = I0 AND I1; Q1 = I0 OR I1; Q2 = I0 XOR I1; Q3 = NOT I0.
+LD I0
+AND I1
+ST Q0
+LD I0
+OR I1
+ST Q1
+LD I0
+XOR I1
+ST Q2
+LD I0
+STN Q3
+END

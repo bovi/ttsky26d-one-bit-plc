@@ -1,42 +1,87 @@
 ![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg) ![](../../workflows/test/badge.svg) ![](../../workflows/fpga/badge.svg)
 
-# Tiny Tapeout Verilog Project Template
+# One-bit PLC
 
-- [Read the documentation for project](docs/info.md)
+A small, programmable Boolean controller for one Tiny Tapeout SKY130 tile.
+It takes an input snapshot, executes a short instruction sequence using a
+one-bit accumulator, then updates all four physical outputs together.
 
-## What is Tiny Tapeout?
+## What is implemented
 
-Tiny Tapeout is an educational project that aims to make it easier and cheaper than ever to get your digital and analog designs manufactured on a real chip.
+- Four process inputs, four outputs, and four marker bits.
+- Sixteen writable 8-bit instructions, loaded through a parallel data bus.
+- `LD`, `AND`, `OR`, `XOR`, `NOT`, `ST`, `STN`, `NOP`, and `END`.
+- Separate capture, execute, and commit phases.
+- A written-address mask that prevents execution until all sixteen slots have
+  been loaded after reset or entry to programming mode.
+- Markers retained across RUN stops and deselection, but cleared by reset or a
+  new programming session. Retention requires power; it is not nonvolatile.
+- Visible accumulator, scan-complete pulse, configuration-ready flag, and
+  sticky fault flag.
 
-To learn more and get started, visit https://tinytapeout.com.
+The top module is `tt_um_bovi_one_bit_plc`. The target is one SKY130 tile
+(`1x1`) at **1 MHz**.
 
-## Set up your Verilog project
+## Quick start
 
-1. Add your Verilog files to the `src` folder.
-2. Edit the [info.yaml](info.yaml) and update information about your project, paying special attention to the `source_files` and `top_module` properties. If you are upgrading an existing Tiny Tapeout project, check out our [online info.yaml migration tool](https://tinytapeout.github.io/tt-yaml-upgrade-tool/).
-3. Edit [docs/info.md](docs/info.md) and add a description of your project.
-4. Adapt the testbench to your design. See [test/README.md](test/README.md) for more information.
+```sh
+python3 tools/assemble.py examples/self_hold.plc -o examples/self_hold.hex
+python3 tools/assemble.py examples/boolean_demo.plc --format json
+```
 
-The GitHub action will automatically build the ASIC files using [LibreLane](https://www.zerotoasiccourse.com/terminology/librelane/).
+The assembler uses only Python's standard library. It produces exactly
+sixteen bytes, padding unused slots with NOP. After reset, load **all sixteen
+bytes**, including the padding, and check READY before asserting RUN. The
+datasheet describes the pins and strobe timing. [Programming interface](docs/info.md#programming-interface)
 
-## Enable GitHub actions to build the results page
+Run the simulation from the repository root with `make -C test`. See the
+test instructions for prerequisites and gate-level simulation. [Test guide](test/README.md)
 
-- [Enabling GitHub Pages](https://tinytapeout.com/faq/#my-github-action-is-failing-on-the-pages-part)
+The self-hold example implements:
 
-## Resources
+```text
+Q0_next = (I0 OR Q0_previous) AND NOT I1
+```
 
-- [FAQ](https://tinytapeout.com/faq/)
-- [Digital design lessons](https://tinytapeout.com/digital_design/)
-- [Learn how semiconductors work](https://tinytapeout.com/siliwiz/)
-- [Join the community](https://tinytapeout.com/discord)
-- [Build your design locally](https://www.tinytapeout.com/guides/local-hardening/)
+Here `I0` is start and `I1` is a stop-dominant stop request. The Boolean example
+places AND, OR, XOR, and NOT results on the four outputs. The marker example
+demonstrates state that survives a RUN stop.
 
-## What next?
+## Repository layout
 
-- [Submit your design to the next shuttle](https://app.tinytapeout.com/).
-- Edit [this README](README.md) and explain your design, how it works, and how to test it.
-- Share your project on your social network of choice:
-  - LinkedIn [#tinytapeout](https://www.linkedin.com/search/results/content/?keywords=%23tinytapeout) [@TinyTapeout](https://www.linkedin.com/company/100708654/)
-  - Mastodon [#tinytapeout](https://chaos.social/tags/tinytapeout) [@matthewvenn](https://chaos.social/@matthewvenn)
-  - X (formerly Twitter) [#tinytapeout](https://twitter.com/hashtag/tinytapeout) [@tinytapeout](https://twitter.com/tinytapeout)
-  - Bluesky [@tinytapeout.com](https://bsky.app/profile/tinytapeout.com)
+| Path | Purpose |
+| --- | --- |
+| `src/project.v` | Tiny Tapeout wrapper and complete synchronous controller |
+| `src/config.json` | Official SKY template configuration, with a 1 MHz clock target |
+| `info.yaml` | Tiny Tapeout metadata and pin descriptions |
+| `docs/info.md` | Architecture, instruction encoding, programming, timing, and limitations |
+| `tools/assemble.py` | Checked assembly-to-bytecode conversion |
+| `examples/` | Three small programs and their complete padded bytecode |
+| `test/` | Port-level simulation and verification maintained with the project |
+
+The configuration follows the official
+[Tiny Tapeout SKY Verilog template](https://github.com/TinyTapeout/ttsky-verilog-template).
+The ISA and application RTL are specific to this project; this is not an
+MC14500-compatible implementation or an IEC 61131 runtime.
+
+## Preliminary area estimate
+
+The archived SKY130 high-density mapping used 507 cells, including 206
+flip-flops. Their combined area was 7,685 µm², about 42.8% of the tile
+rectangle before placement and routing. The report records the RTL and
+library hashes. [Mapping metadata](reports/area_metadata.json)
+
+To repeat the estimate with Yosys and the same Liberty file, run from the
+repository root:
+
+```sh
+python3 scripts/estimate_area.py --lib /path/to/sky130_fd_sc_hd__tt_025C_1v80.lib
+```
+
+## Scope
+
+This is a logic-level educational and experimental controller. Its pins
+require appropriate external interfacing for real sensors and loads. It has
+no fieldbus, timers, counters, interrupts, safety certification, input
+debouncing, or built-in electrical isolation. A sticky fault is diagnostic:
+it does not automatically stop execution or suppress a later output commit.

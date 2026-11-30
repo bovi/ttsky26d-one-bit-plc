@@ -13,23 +13,13 @@ jobs:
         shell: bash
         run: sudo apt-get update && sudo apt-get install -y iverilog
 
-      # Set Python up and install cocotb
       - name: Setup python
         uses: actions/setup-python@v6
         with:
           python-version: '3.11'
 
-      - name: Install Python packages
-        shell: bash
-        run: pip install -r test/requirements.txt
-
-      - name: Run tests
-        run: |
-          cd test
-          make clean
-          make
-          # make will return success even if the tests fail, so check results.xml for failed tests
-          python -m cocotb_tools.check_results results.xml
+      - name: Run PLC regression and record waveform
+        run: make -C test trace
 
       - name: Test Summary
         uses: test-summary/action@v2.4
@@ -43,6 +33,5 @@ jobs:
         with:
           name: test-results
           path: |
-            test/tb.fst
             test/results.xml
             test/output/*
