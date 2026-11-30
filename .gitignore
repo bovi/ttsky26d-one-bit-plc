@@ -1,4 +1,5 @@
 .DS_Store
+*.sync-conflict-*
 .idea
 *.vcd
 *.fst
@@ -12,4 +13,5 @@ test/__pycache__/
 test/results.xml
 test/gate_level_netlist.v
 test/output/
-reports/area.ys
+/reports/
+/tt/

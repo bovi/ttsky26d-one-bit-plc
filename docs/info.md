@@ -1,213 +1,97 @@
 ## How it works
 
-One-bit PLC is a programmable Boolean controller with four process inputs,
-four outputs, four marker bits, one accumulator bit, and sixteen 8-bit
-instructions. A scan captures the inputs, executes instructions from address
-zero, and commits all four outputs simultaneously. There are no jumps.
+The one-bit PLC is a programmable logic controller for four digital inputs and
+four outputs. Its accumulator (ACC) holds one Boolean result, such as whether
+two inputs are both high. A program has up to 16 instructions and runs
+repeatedly at a target clock of 1 MHz.
 
-The design clock target is **1 MHz**. All state changes on the rising edge
-of `clk`, including reset when `rst_n` is low. The program is volatile.
-After applying power, assert reset and load all sixteen slots.
-
-### Scan semantics
-
-Each scan has three phases:
-
-1. **CAPTURE:** copy synchronized `I0..I3` into the input image, copy the
-   previously committed outputs into the working output image, clear the
-   accumulator, and select instruction zero.
-2. **EXECUTE:** execute one instruction per clock. Reads of `I` always use
-   the captured image. Reads and writes of `Q` use the working image. Marker
-   reads and writes take effect within the current instruction sequence.
-3. **COMMIT:** copy the working image to all four physical `Q` outputs and
-   assert `SCAN` for one clock. Start the next capture on the following clock.
-
-`END` terminates the instruction sequence. Executing slot 15 also terminates
-it, even without `END`. In both cases, commit occurs in a separate following
-clock so a store in the last slot is included.
-
-For a program executing `N` instructions per scan, including `END` when
-present, successive commits are **N + 2 clocks** apart. Thus the eight
-instructions in `self_hold.plc` produce ten-clock scans, or 10 microseconds
-at the 1 MHz target. A full sixteen-slot scan takes eighteen clocks.
-
-An output that is not stored retains its previous committed value while
-running. A later instruction reading `Q` sees any earlier store to that
-working output in the same scan. Markers update immediately; only physical
-outputs wait for commit.
-
-### Stopping, resetting, and selecting the project
-
-| Event | Outputs and execution state | Markers | Program readiness | Fault |
-| --- | --- | --- | --- | --- |
-| Reset asserted at a clock edge | Cleared; scan aborted | Cleared | Cleared | Cleared |
-| Active programming mode entered | Cleared; scan aborted | Cleared | Cleared | Cleared |
-| RUN low after synchronization | Cleared; scan aborted | Retained | Retained | Retained |
-| `ena` low | Cleared at next clock; scan aborted | Retained | Retained | Retained |
-| Normal scan completion | Working outputs committed together | Retained | Retained | Retained |
-
-The instruction array itself has no reset. A separate resettable written
-mask prevents its uninitialized or old contents from being executed.
-`READY` means all sixteen distinct addresses have been written in the
-current configuration session. It does not mean the bytecode has been
-validated.
-
-Stopping RUN discards the current scan’s pending output changes. Marker
-writes from instructions already executed remain in effect. Because stopping clears the
-committed outputs, a `Q`-based self-hold is lost on stop; use a marker when
-state must survive a RUN pause.
-
-Programming and execution require `ena` high. The table describes the
-powered tile with a running clock. Under those conditions, driving `ena` low
-halts execution and the input synchronizers continue to sample. Reselecting
-with `PROG_MODE` high starts a fresh programming session. To pause on hardware
-while preserving the program and markers, keep the tile selected and lower RUN.
-Reset and reload the program after tile power is lost.
-
-### Instruction encoding
-
-Each byte contains a four-bit opcode in bits 7:4 and a four-bit operand in
-bits 3:0. The assembler accepts one instruction per line and `;` or `#`
-comments. Mnemonics and operand names are case-insensitive.
-
-| Opcode | Assembly | Effect |
-| --- | --- | --- |
-| `0x0` | `NOP` | No change; operand bits ignored |
-| `0x1` | `LD source` | ACC = source |
-| `0x2` | `AND source` | ACC = ACC AND source |
-| `0x3` | `OR source` | ACC = ACC OR source |
-| `0x4` | `XOR source` | ACC = ACC XOR source |
-| `0x5` | `NOT` | ACC = NOT ACC; operand bits ignored |
-| `0x6` | `ST destination` | Destination = ACC; ACC unchanged |
-| `0x7` | `STN destination` | Destination = NOT ACC; ACC unchanged |
-| `0x8` | `END` | Finish execution, then commit; operand bits ignored |
-| `0x9..0xF` | Reserved | No operation, but set sticky FAULT |
-
-| Operand value | Assembly name | Read value | Writable? |
-| --- | --- | --- | --- |
-| `0x0..0x3` | `I0..I3` | Input snapshot | No |
-| `0x4..0x7` | `Q0..Q3` | Working output image | Yes |
-| `0x8..0xB` | `M0..M3` | Current marker value | Yes |
-| `0xC` | `0` | Constant zero | No |
-| `0xD` | `1` | Constant one | No |
-| `0xE..0xF` | Reserved | Zero, and set FAULT when read | No |
-
-An invalid store sets FAULT and changes no destination. NOP, NOT, and END
-ignore all operand bits, including reserved values. Fault is sticky until
-reset or a new programming session. Execution continues after a fault;
-outputs can still be committed. There is no implicit fail-stop policy.
-
-The assembler rejects invalid source syntax, unsupported opcodes, invalid
-store destinations, and programs longer than sixteen instructions. It pads
-short programs with `NOP` to produce all sixteen required bytes. It does not
-insert an END instruction.
+At the start of each scan, the PLC samples its synchronized inputs, clears ACC
+and copies the four current outputs into working bits. It executes one
+instruction per clock from address 0. Later instructions can read earlier
+writes to working outputs or to the four internal marker bits. After `END` or
+slot 15, the next clock copies all four working bits to the output pins
+together and pulses SCAN. A scan that executes N instructions takes N + 2
+clocks, counting `END` if present.
 
 ### Programming interface
 
-| Signal | Normal operation | Programming mode |
-| --- | --- | --- |
-| `ui_in[3:0]` | Process inputs I3..I0 | Four-bit program address |
-| `ui_in[4]` | Keep low | PROG_WRITE, rising-edge strobe |
-| `ui_in[5]` | Zero | PROG_MODE, one |
-| `ui_in[6]` | RUN | Ignored; hold zero for a controlled start |
-| `ui_in[7]` | Reserved; hold zero | Reserved; hold zero |
-| `uio_in[7:0]` | Ignored | Instruction byte |
-
-`ui_in` and `uio_in` pass through two-stage synchronizers. The data/address
-bus is a stable-data interface: independently synchronizing bus bits does
-not by itself guarantee coherent words. The host must use the following
-timing protocol, measured against the continuously running design clock.
-
-1. Select the project (`ena` high), supply `clk`, and keep RUN and PROG_WRITE
-   low. For initial setup, assert reset for at least four clocks, release it,
-   and wait at least four clocks.
-2. Assert PROG_MODE with PROG_WRITE still low. Wait at least four clocks
-   before attempting a write. Entry clears the current session.
-3. Set the four-bit address and its instruction byte while PROG_WRITE is low.
-   In the example `.hex` files, line 1 is address 0 and line 16 is address 15.
-   Hold the address and data stable for at least four clocks before raising
-   PROG_WRITE.
-4. Hold PROG_WRITE high for at least four clocks. Keep address and data
-   stable. Exactly one instruction is written on the detected rising edge.
-5. Lower PROG_WRITE. Keep the same address and data stable for at least four
-   clocks before changing them for the next write.
-6. Repeat for all sixteen addresses. Order does not matter, and an address
-   can be overwritten. Repeated writes to one address do not count as
-   writes to other addresses. Check that READY becomes high.
-7. Keep PROG_WRITE and RUN low, deassert PROG_MODE, and set the process
-   inputs. Wait at least four clocks, then assert RUN.
-
-At 1 MHz, each four-clock interval is at least 4 microseconds. Longer waits
-are acceptable. Hold control and data signals stable through the write
-window; do not change address/data and raise the write strobe together.
-
-If entry to active programming mode and a write rising edge are detected in
-the same cycle, the write is **ignored**. Lower the strobe, satisfy the
-timings, and issue a new rising edge. This prevents a partial first command
-from surviving a configuration reset.
-
-Program data pins are always inputs: `uio_out = 0` and `uio_oe = 0`. All
-physical Q outputs are zero during programming. Leaving programming before
-all sixteen addresses are written leaves READY low and execution inhibited,
-even if RUN is high. Re-entering programming starts a fresh session, so
-write all sixteen addresses again.
-
-### Status outputs
-
-| Pin | Meaning |
+| Pins | Use |
 | --- | --- |
-| `uo_out[3:0]` | Committed Q3..Q0 outputs |
-| `uo_out[4]` | Live accumulator value; cleared at the next scan capture |
-| `uo_out[5]` | SCAN pulse, high for one clock at commit |
-| `uo_out[6]` | READY: all sixteen program slots written in this session |
-| `uo_out[7]` | Sticky FAULT diagnostic |
+| `ui_in[3:0]` | Program address while loading, process inputs I3 through I0 while running |
+| `ui_in[4]` | PROG_WRITE. A rising edge writes one byte in programming mode |
+| `ui_in[5]` | PROG_MODE. High to load a program |
+| `ui_in[6]` | RUN. High to scan, low to stop |
+| `ui_in[7]` | Reserved. Hold low |
+| `uio_in[7:0]` | Instruction byte. These pins are always inputs to the PLC |
+| `uo_out[3:0]` | Committed outputs Q3 through Q0 |
+| `uo_out[4]` | ACC, the live accumulator |
+| `uo_out[5]` | SCAN, high for one clock when outputs update |
+| `uo_out[6]` | READY, high once all 16 distinct addresses have been written |
+| `uo_out[7]` | FAULT, high after an invalid instruction or operand |
 
-Use a logic analyzer to observe ACC and SCAN at the normal clock frequency;
-these signals change too quickly for a bare LED to show individual steps.
+### Load a program
+
+Use a 16-byte hex file such as `examples/boolean_demo.hex`.
+Line 1 goes to address 0 and line 16 to address 15. Keep the clock running
+throughout. Each wait below is **at least four rising clock edges** (4 µs at
+1 MHz).
+
+1. Select the project (`ena` high). Set RUN, PROG_MODE and PROG_WRITE low.
+   Hold `rst_n` low for four clocks, then high for four clocks.
+2. Raise PROG_MODE with PROG_WRITE low and wait four clocks. The PLC ignores
+   a write edge detected on the same clock as entry into programming.
+3. Set the address and byte with PROG_WRITE low. Wait four clocks, drive
+   PROG_WRITE high for four clocks, then low for four clocks. Hold the same
+   address and byte through all three intervals.
+4. Repeat step 3 for all 16 addresses, including padding. Addresses can be
+   written in any order or overwritten. Execution waits until READY is high.
+   Check READY before continuing.
+5. Lower PROG_MODE, keep PROG_WRITE low and set the process inputs. Wait four
+   clocks, then raise RUN.
+
+Lowering RUN aborts the scan and clears the outputs. Completed marker writes,
+the program and FAULT survive a pause while the tile stays powered. Driving
+`ena` low on a clocked, powered tile has the same effect. Reset or entry into
+programming clears outputs, markers, READY and FAULT. After power-up, reset
+and reload all 16 bytes.
+
+### Instruction encoding
+
+Each byte holds the opcode in bits 7–4 and the operand in bits 3–0.
+
+| Opcode (hex) | Assembly | Effect |
+| --- | --- | --- |
+| 0 | `NOP` | Leave state unchanged |
+| 1 | `LD s` | Load s into ACC |
+| 2, 3, 4 | `AND s`, `OR s`, `XOR s` | Combine ACC with s and keep the result in ACC |
+| 5 | `NOT` | Invert ACC |
+| 6, 7 | `ST d`, `STN d` | Write ACC or its inverse to d, respectively |
+| 8 | `END` | Finish this scan |
+| 9–F | Reserved | Set FAULT and continue |
+
+Source operands (hex) are 0–3 for `I0`–`I3`, 4–7 for `Q0`–`Q3`, 8–B for
+`M0`–`M3`, and C/D for constants 0/1. Only Q and M are writable. Reading E
+or F returns zero and sets FAULT. An invalid store sets FAULT and leaves the
+destination unchanged. `NOP`, `NOT` and `END` ignore the operand bits.
+Execution and output updates continue after a fault.
 
 ## How to test
 
-Run `make -C test` from the repository root with Python 3 and Icarus
-Verilog installed for port-level simulation. On the board, load one of the
-following 16-byte examples and start the clocked scan with RUN high.
+Load `examples/boolean_demo.hex` as above. Its four outputs are I0 AND I1
+(Q0), I0 OR I1 (Q1), I0 XOR I1 (Q2) and NOT I0 (Q3). With both inputs low,
+only Q3 is high. Raise I0 alone and Q1 and Q2 go high while Q3 goes low.
+At 1 MHz, hold each input setting for 30 µs before reading the pins. This
+allows time for input synchronization and a full scan. SCAN pulses every
+14 clocks with this program.
 
-### Boolean comparison
-
-Load `examples/boolean_demo.hex`, start the program, and change I0 and I1.
-Wait for the input synchronizers and one complete scan before reading Q.
-This example executes 12 instructions, so SCAN pulses every 14 clocks.
-
-| I1 | I0 | Q0 AND | Q1 OR | Q2 XOR | Q3 NOT I0 |
-| --- | --- | --- | --- | --- | --- |
-| 0 | 0 | 0 | 0 | 0 | 1 |
-| 0 | 1 | 0 | 1 | 1 | 0 |
-| 1 | 0 | 0 | 1 | 1 | 1 |
-| 1 | 1 | 1 | 1 | 0 | 0 |
-
-While RUN stays high, new output values appear together at commit. A change to an input during
-execution does not alter the current scan's captured input image.
-
-### Self-hold
-
-Load `examples/self_hold.hex`. With I1 low, hold I0 high long enough for a
-scan to capture it: Q0 becomes high and stays high when I0 is released. I1
-high clears Q0 and dominates I0. Taking RUN low clears Q0; restarting does
-not restore that output-based latch.
-
-### Marker retention
-
-Load `examples/marker_retention.hex`. I0 sets M0 and Q0; I1 clears them with
-priority. Taking RUN low clears Q0 but retains M0. On restart, Q0 is restored
-from M0 unless I1 requests clear. Reset or entering programming clears M0.
+To run the examples in simulation, install Python 3 and Icarus Verilog and
+run `make -C test` from the repository root. To assemble your own program,
+run `python3 tools/assemble.py program.plc -o program.hex`. The assembler
+pads unused slots with `NOP`.
 
 ## External hardware
 
-A Tiny Tapeout demo board or compatible host supplies the clock, reset,
-project selection, and logic-level input and programming signals. LEDs can
-show Q outputs; a logic analyzer can show scan timing. Use appropriate
-external interfaces for other sensors, loads, or voltage domains.
-
-This project does not debounce mechanical inputs, capture arbitrarily short
-pulses, or provide fieldbus, timers, counters, or safety functions. Short
-input pulses can be missed between scan captures. Marker retention lasts
-only while the chip remains powered and no reset or reprogramming occurs.
+A Tiny Tapeout demo board or compatible host supplies logic-level pins, clock
+and reset. Use LEDs to read steady outputs or a logic analyzer to see SCAN.
+The PLC reads a snapshot once per scan and can miss short input pulses.
+Use a suitable driver or level shifter for external loads.
